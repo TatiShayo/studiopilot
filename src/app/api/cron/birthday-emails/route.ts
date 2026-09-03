@@ -26,8 +26,15 @@ export async function GET(request: Request) {
 
   const birthdayClients = clients.filter((c) => {
     if (!c.birth_date) return false;
+    // Timezone-safe date extraction for YYYY-MM-DD
+    const parts = c.birth_date.split("-");
+    if (parts.length === 3) {
+      const birthMonth = parseInt(parts[1], 10);
+      const birthDay = parseInt(parts[2], 10);
+      return birthMonth === month && birthDay === day;
+    }
     const bd = new Date(c.birth_date);
-    return bd.getMonth() + 1 === month && bd.getDate() === day;
+    return bd.getUTCMonth() + 1 === month && bd.getUTCDate() === day;
   });
 
   let sent = 0;

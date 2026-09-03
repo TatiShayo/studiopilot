@@ -6,12 +6,28 @@ import { formatKes } from "@/lib/format-currency";
 
 export async function POST(request: Request) {
   try {
-    const { paymentId } = await request.json();
+    let body: any;
+    try {
+      body = await request.json();
+    } catch {
+      return Response.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
+
+    const { paymentId } = body || {};
     if (!paymentId || typeof paymentId !== "string") {
-      return Response.json({ error: "Missing paymentId" }, { status: 400 });
+      return Response.json({ error: "Missing or invalid paymentId" }, { status: 400 });
     }
 
     const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    // Verify auth in production
+    if (!user && process.env.NODE_ENV === "production") {
+      return Response.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const { data: payment } = await supabase
       .from("payments")
       .select("*, clients(id, name, email)")
@@ -51,7 +67,7 @@ export async function POST(request: Request) {
         amount: formatKes(payment.amount_cents),
         mpesaPhone: (payment as any).mpesa_phone || undefined,
         mpesaRef: (payment as any).transaction_ref || undefined,
-      }),
+      })
     );
 
     const base64 = Buffer.from(pdfBuffer).toString("base64");

@@ -181,6 +181,126 @@
       "join_date": "2026-05-18T14:30:00Z",
       "notes": "Prefers aesthetics and design workshops.",
       "is_active": false
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:06.680Z",
+      "id": "client-wq1zmsc9d"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:06.701Z",
+      "id": "client-biwg4if92"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:06.716Z",
+      "id": "client-tlbeegckn"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:06.727Z",
+      "id": "client-bbu39h2z5"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:37.653Z",
+      "id": "client-mfe1jt3gp"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:37.689Z",
+      "id": "client-l42pdyp2p"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:37.714Z",
+      "id": "client-xj2d45bc8"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "is_active": true,
+      "created_at": "2026-08-14T18:45:37.725Z",
+      "id": "client-wt3bbdt6x"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-8bemavkc0"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-g6aga2p9u"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-ucn27fh9p"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-23z5aba3o"
     }
   ],
   "class_types": [
@@ -190,7 +310,7 @@
       "description": "A dynamic flow connecting movement with breath. All levels welcome.",
       "duration_minutes": 60,
       "capacity": 10,
-      "price": 25.00,
+      "price": 25,
       "color": "#14b8a6"
     },
     {
@@ -199,7 +319,7 @@
       "description": "High intensity interval training to boost metabolism and burn calories.",
       "duration_minutes": 45,
       "capacity": 12,
-      "price": 20.00,
+      "price": 20,
       "color": "#f43f5e"
     },
     {
@@ -208,7 +328,7 @@
       "description": "Core strength, stability, and control using reformer machines.",
       "duration_minutes": 50,
       "capacity": 8,
-      "price": 35.00,
+      "price": 35,
       "color": "#3b82f6"
     }
   ],
@@ -486,7 +606,7 @@
     {
       "id": "pay-1",
       "client_id": "client-1",
-      "amount": 29.00,
+      "amount": 29,
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
@@ -495,7 +615,7 @@
     {
       "id": "pay-2",
       "client_id": "client-2",
-      "amount": 59.00,
+      "amount": 59,
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
@@ -504,7 +624,7 @@
     {
       "id": "pay-3",
       "client_id": "client-4",
-      "amount": 99.00,
+      "amount": 99,
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
@@ -513,7 +633,7 @@
     {
       "id": "pay-4",
       "client_id": "client-5",
-      "amount": 99.00,
+      "amount": 99,
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
@@ -522,7 +642,7 @@
     {
       "id": "pay-5",
       "client_id": "client-8",
-      "amount": 59.00,
+      "amount": 59,
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
@@ -531,7 +651,7 @@
     {
       "id": "pay-6",
       "client_id": "client-9",
-      "amount": 99.00,
+      "amount": 99,
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
@@ -540,7 +660,7 @@
     {
       "id": "pay-7",
       "client_id": "client-12",
-      "amount": 99.00,
+      "amount": 99,
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
@@ -549,7 +669,7 @@
     {
       "id": "pay-8",
       "client_id": "client-14",
-      "amount": 59.00,
+      "amount": 59,
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
@@ -558,7 +678,7 @@
     {
       "id": "pay-9",
       "client_id": "client-3",
-      "amount": 25.00,
+      "amount": 25,
       "currency": "USD",
       "method": "cash",
       "description": "Vinyasa Flow Drop-in",
@@ -567,7 +687,7 @@
     {
       "id": "pay-10",
       "client_id": "client-10",
-      "amount": 20.00,
+      "amount": 20,
       "currency": "USD",
       "method": "M-Pesa",
       "description": "HIIT Cardio Drop-in",
@@ -576,7 +696,7 @@
     {
       "id": "pay-11",
       "client_id": "client-13",
-      "amount": 35.00,
+      "amount": 35,
       "currency": "USD",
       "method": "cash",
       "description": "Reformer Pilates Drop-in",
@@ -585,7 +705,7 @@
     {
       "id": "pay-12",
       "client_id": "client-6",
-      "amount": 29.00,
+      "amount": 29,
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
@@ -594,11 +714,65 @@
     {
       "id": "pay-13",
       "client_id": "client-11",
-      "amount": 29.00,
+      "amount": 29,
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
       "paid_at": "2026-06-01T00:00:00Z"
+    },
+    {
+      "client_id": "client-wq1zmsc9d",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-08-14T18:45:06.692Z",
+      "id": "pay-m88b0iid9"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-08-14T18:45:06.735Z",
+      "id": "pay-1jzl7tisl"
+    },
+    {
+      "client_id": "client-mfe1jt3gp",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-08-14T18:45:37.679Z",
+      "id": "pay-ibg5b0nr2"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-08-14T18:45:37.735Z",
+      "id": "pay-s9q99mg8b"
+    },
+    {
+      "client_id": "client-8bemavkc0",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-08-14T18:48:15.125Z",
+      "id": "pay-w3hkhu6ru"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-08-14T18:48:15.168Z",
+      "id": "pay-6pjg3odol"
     }
   ],
   "memberships": [
@@ -606,7 +780,7 @@
       "id": "memb-1",
       "client_id": "client-1",
       "plan_name": "Starter",
-      "price": 29.00,
+      "price": 29,
       "billing_cycle": "monthly",
       "start_date": "2026-01-15",
       "stripe_subscription_id": "sub_1"
@@ -615,7 +789,7 @@
       "id": "memb-2",
       "client_id": "client-2",
       "plan_name": "Pro",
-      "price": 59.00,
+      "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-02-10",
       "stripe_subscription_id": "sub_2"
@@ -624,7 +798,7 @@
       "id": "memb-3",
       "client_id": "client-4",
       "plan_name": "Studio",
-      "price": 99.00,
+      "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-01-01",
       "stripe_subscription_id": "sub_3"
@@ -633,7 +807,7 @@
       "id": "memb-4",
       "client_id": "client-5",
       "plan_name": "Studio",
-      "price": 99.00,
+      "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-04-12",
       "stripe_subscription_id": "sub_4"
@@ -642,7 +816,7 @@
       "id": "memb-5",
       "client_id": "client-8",
       "plan_name": "Pro",
-      "price": 59.00,
+      "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-03-15",
       "stripe_subscription_id": "sub_5"
@@ -651,7 +825,7 @@
       "id": "memb-6",
       "client_id": "client-9",
       "plan_name": "Studio",
-      "price": 99.00,
+      "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-02-28",
       "stripe_subscription_id": "sub_6"
@@ -660,7 +834,7 @@
       "id": "memb-7",
       "client_id": "client-12",
       "plan_name": "Studio",
-      "price": 99.00,
+      "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-01-10",
       "stripe_subscription_id": "sub_7"
@@ -669,10 +843,131 @@
       "id": "memb-8",
       "client_id": "client-14",
       "plan_name": "Pro",
-      "price": 59.00,
+      "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-03-22",
       "stripe_subscription_id": "sub_8"
+    },
+    {
+      "client_id": "client-wq1zmsc9d",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-14",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-jtv2h21lb"
+    },
+    {
+      "client_id": "client-biwg4if92",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "past_due",
+      "id": "memb-b4l6g9ogz"
+    },
+    {
+      "client_id": "client-tlbeegckn",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "canceled",
+      "id": "memb-hsj1hlb0q",
+      "end_date": "2026-08-14"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-q1weiwqpz"
+    },
+    {
+      "client_id": "client-mfe1jt3gp",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-14",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-ryv680zyi"
+    },
+    {
+      "client_id": "client-l42pdyp2p",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-j4pv1hp8m"
+    },
+    {
+      "client_id": "client-xj2d45bc8",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-t887fp1s8"
+    },
+    {
+      "client_id": "client-wt3bbdt6x",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-qwnx3to7b"
+    },
+    {
+      "client_id": "client-8bemavkc0",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-14",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-75ypxxa9u"
+    },
+    {
+      "client_id": "client-g6aga2p9u",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-i4c2r7o6u"
+    },
+    {
+      "client_id": "client-ucn27fh9p",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-eakncw93c"
+    },
+    {
+      "client_id": "client-23z5aba3o",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-74bql3ddu"
     }
   ]
 }

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import assert from 'assert';
-import { describe, it, beforeAll as before, afterAll as after, expect } from 'vitest';
+import { describe, it, beforeAll as before, afterAll as after, expect, vi } from 'vitest';
 
 // Clear environment variables that might trigger Supabase integration so we test purely local database
 delete process.env.NEXT_PUBLIC_SUPABASE_URL;

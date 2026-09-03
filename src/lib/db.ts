@@ -31,6 +31,7 @@ export interface Client {
   join_date: string;
   notes?: string;
   is_active: boolean;
+  created_at?: string;
 }
 
 export interface ClassType {
@@ -102,6 +103,7 @@ export interface Membership {
   start_date: string;
   end_date?: string;
   stripe_subscription_id?: string;
+  status?: "active" | "canceled" | "expired" | "past_due";
 }
 
 export interface MockDBStore {

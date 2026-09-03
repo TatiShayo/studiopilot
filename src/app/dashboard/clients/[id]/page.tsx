@@ -258,7 +258,7 @@ export default async function ClientProfilePage({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Price</span>
-                  <span>{formatKes(activeMembership.price / 100)}/{activeMembership.billing_cycle}</span>
+                  <span>{formatKes(activeMembership.price)}/{activeMembership.billing_cycle}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Start</span>
@@ -303,10 +303,10 @@ export default async function ClientProfilePage({
                 <span className="text-muted-foreground">Total Paid</span>
                 <span>
                   {formatKes(
-                    ((payments as Payment[] | null)?.reduce(
+                    (payments as Payment[] | null)?.reduce(
                       (sum, p) => sum + p.amount_cents,
                       0
-                    ) ?? 0) / 100
+                    ) ?? 0
                   )}
                 </span>
               </div>
