@@ -1,18 +1,21 @@
-# StudioPilot — Product Spec
+# SPEC 001: Agency Asset Proofing & Single-Use Approval Engine
 
-**Tagline:** "Run your studio. Not your software."
+## Problem Statement
+Agencies waste hours tracking client feedback across emails and suffer financial losses when clients claim they never approved a specific asset revision.
 
-**Problem:** Mindbody costs $129–$300+/mo with predatory annual contracts and 20-year-old UX.
+## Solution
+A streamlined proofing portal featuring visual pinpoint annotations, version histories, and cryptographic single-use approval signatures.
 
-**Solution:** Everything Mindbody does at $29/mo flat, month-to-month, with modern UX.
+## User Stories
+1. As an agency producer, I want to upload new versions of an asset, so that the client can see what changed.
+2. As a client, I want to click anywhere on a design to leave a comment, so that my feedback is unambiguous.
+3. As an agency owner, I want cryptographic proof of client sign-off, so that our team is protected against revision disputes.
 
-**Pricing:**
-- Starter: $29/mo (1 location, unlimited clients)
-- Pro: $59/mo (3 locations + staff)
-- Studio: $99/mo (unlimited)
+## Implementation Decisions
+- Implement approval nonce verification in `src/lib/approvals.ts`.
+- Annotation coordinate system in `src/lib/annotations.ts`.
+- Presigned asset generator in `src/lib/storage.ts`.
 
-**Kills:** Mindbody ($129–$300/mo), Acuity Scheduling ($27–$61/mo), Pike13 ($96/mo)
-
-**Stack:** Next.js 14 App Router, Supabase, Stripe, OpenAI, Resend
-
-**Target:** Independent gym/yoga/salon studio owners paying $129+/mo to Mindbody
+## Testing Decisions
+- Seam: `tests/portal-single-use-nonce.test.ts`.
+- Verify single-use nonce consumption, replay attack prevention, and tamper detection.
