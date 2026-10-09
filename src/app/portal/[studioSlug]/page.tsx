@@ -2,19 +2,19 @@
 
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useParams } from "next/navigation";
 import {
   Calendar,
   Clock,
   Users,
-  Search,
   ArrowRight,
   CheckCircle2,
   AlertCircle,
   FileText,
+  KeyRound,
 } from "lucide-react";
 import { addDays, startOfDay, format } from "date-fns";
 import Link from "next/link";
@@ -39,11 +39,13 @@ interface UpcomingClass {
 }
 
 export default function PortalPage() {
-  const [email, setEmail] = useState("");
+  const params = useParams<{ studioSlug: string }>();
+  const studioSlug = params?.studioSlug ?? "";
+
   const [client, setClient] = useState<ClientMatch | null>(null);
   const [hasWaiver, setHasWaiver] = useState(false);
-  const [searching, setSearching] = useState(false);
-  const [notFound, setNotFound] = useState(false);
+  const [verifying, setVerifying] = useState(true);
+  const [linkError, setLinkError] = useState<string | null>(null);
 
   const [classes, setClasses] = useState<UpcomingClass[]>([]);
   const [loadingClasses, setLoadingClasses] = useState(false);
@@ -56,30 +58,6 @@ export default function PortalPage() {
     if (!supabaseRef.current) supabaseRef.current = createClient();
     return supabaseRef.current;
   };
-
-  const lookupClient = useCallback(async (searchEmail: string) => {
-    const s = getSupabase();
-    setSearching(true);
-    setNotFound(false);
-    const { data } = await s
-      .from("clients")
-      .select("id, name, email, class_credits")
-      .eq("email", searchEmail)
-      .maybeSingle();
-    if (data) {
-      setClient(data as ClientMatch);
-      const { data: waiver } = await s
-        .from("waivers")
-        .select("id")
-        .eq("client_id", data.id)
-        .maybeSingle();
-      setHasWaiver(!!waiver);
-    } else {
-      setClient(null);
-      setNotFound(true);
-    }
-    setSearching(false);
-  }, []);
 
   const fetchClasses = useCallback(async (clientId: string) => {
     const s = getSupabase();
@@ -97,15 +75,64 @@ export default function PortalPage() {
     setLoadingClasses(false);
   }, []);
 
+  // Portal session bootstrap: the signed ?token= link IS the credential.
+  // Verified server-side (/api/portal/verify) because portal-token uses
+  // node crypto, which is not available in the browser bundle. An email
+  // address is never a credential here — that was the old (broken) login.
+  useEffect(() => {
+    let cancelled = false;
+
+    void (async () => {
+      const token = new URLSearchParams(window.location.search).get("token");
+      if (!token) {
+        setLinkError("Missing portal link. Please use the signed link from your studio's email.");
+        setVerifying(false);
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/portal/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, studioSlug }),
+        });
+        const data = await res.json();
+        if (cancelled) return;
+
+        if (!res.ok) {
+          setLinkError(data.error || "Invalid or expired portal link.");
+          setVerifying(false);
+          return;
+        }
+
+        const verified = data.client as ClientMatch;
+        setClient(verified);
+
+        const s = getSupabase();
+        const { data: waiver } = await s
+          .from("waivers")
+          .select("id")
+          .eq("client_id", verified.id)
+          .maybeSingle();
+        if (!cancelled) setHasWaiver(!!waiver);
+      } catch {
+        if (!cancelled) {
+          setLinkError("Could not verify the portal link. Please try again.");
+        }
+      } finally {
+        if (!cancelled) setVerifying(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [studioSlug]);
+
   useEffect(() => {
     if (client) fetchClasses(client.id);
   }, [client, fetchClasses]);
-
-  const handleLookup = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    lookupClient(email.trim().toLowerCase());
-  };
 
   const handleBook = async (classId: string) => {
     const s = getSupabase();
@@ -233,33 +260,28 @@ export default function PortalPage() {
     return (
       <div className="mx-auto max-w-md pt-12">
         <h1 className="text-2xl font-bold tracking-tight text-center mb-2">
-          Book a Class
+          Client Portal
         </h1>
         <p className="text-sm text-muted-foreground text-center mb-6">
-          Enter the email you registered with your studio.
+          {verifying
+            ? "Verifying your portal link..."
+            : "Access is by signed link only. Your studio emails you a personal link — it expires and cannot be shared."}
         </p>
-        <form onSubmit={handleLookup} className="space-y-4">
-          <div className="relative">
-            <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
-            <Input
-              type="email"
-              placeholder="your@email.com"
-              className="pl-9"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+        {!verifying && linkError && (
+          <div className="flex items-center gap-2 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <AlertCircle className="size-4 shrink-0" />
+            {linkError}
           </div>
-          {notFound && (
-            <div className="flex items-center gap-2 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              <AlertCircle className="size-4 shrink-0" />
-              No client found with that email. Please contact your studio to register.
-            </div>
-          )}
-          <Button type="submit" className="w-full" disabled={searching}>
-            {searching ? "Looking up..." : "Find My Account"}
-          </Button>
-        </form>
+        )}
+        {!verifying && !linkError && (
+          <div className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+            <KeyRound className="size-4 shrink-0" />
+            No portal link found in this URL. Check the link in your studio&apos;s latest email.
+          </div>
+        )}
+        {verifying && (
+          <p className="text-sm text-muted-foreground text-center">One moment…</p>
+        )}
       </div>
     );
   }
@@ -281,8 +303,7 @@ export default function PortalPage() {
           size="sm"
           onClick={() => {
             setClient(null);
-            setEmail("");
-            setNotFound(false);
+            setLinkError("Signed out. Use the link from your studio's email to return.");
             setClasses([]);
             setBookingStates({});
           }}

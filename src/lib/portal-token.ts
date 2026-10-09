@@ -5,7 +5,23 @@ import {
   PortalTokenVerificationResult,
 } from "./types";
 
-const DEFAULT_SECRET = process.env.PORTAL_TOKEN_SECRET || "studiopilot-default-secure-portal-secret-key-32b";
+/**
+ * Portal-token signing secret.
+ *
+ * Fails closed: a known default lets anyone mint a portal token for ANY
+ * client and read their bookings, credits and waiver status.
+ */
+function getPortalSecret(): string {
+  const secret = process.env.PORTAL_TOKEN_SECRET;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "PORTAL_TOKEN_SECRET must be set in production — portal tokens would otherwise be forgeable"
+    );
+  }
+  return "dev-only-portal-secret";
+}
+
 const DEFAULT_EXPIRY_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 // In-memory revocation set (can be synced with Redis/Supabase in prod)
@@ -48,7 +64,7 @@ export function generatePortalToken({
   scopes = ["portal:read", "portal:book", "portal:cancel", "portal:waiver"],
   expiresInSeconds = DEFAULT_EXPIRY_SECONDS,
   singleUse = false,
-  secretKey = DEFAULT_SECRET,
+  secretKey,
 }: GeneratePortalTokenParams): string {
   if (!clientId || !clientEmail || !studioSlug) {
     throw new Error("clientId, clientEmail, and studioSlug are required to generate a portal token");
@@ -73,7 +89,7 @@ export function generatePortalToken({
   const encodedHeader = base64UrlEncode(JSON.stringify(header));
   const encodedPayload = base64UrlEncode(JSON.stringify(payload));
   const dataToSign = `${encodedHeader}.${encodedPayload}`;
-  const signature = computeHmacSignature(dataToSign, secretKey);
+  const signature = computeHmacSignature(dataToSign, secretKey || getPortalSecret());
 
   return `${dataToSign}.${signature}`;
 }
@@ -99,7 +115,7 @@ export function verifyPortalToken(
   }
 
   const [encodedHeader, encodedPayload, signature] = parts;
-  const secretKey = options.secretKey || DEFAULT_SECRET;
+  const secretKey = options.secretKey || getPortalSecret();
 
   const dataToSign = `${encodedHeader}.${encodedPayload}`;
   const expectedSignature = computeHmacSignature(dataToSign, secretKey);
