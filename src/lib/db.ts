@@ -628,6 +628,35 @@ function buildDb(actor: DbActor | undefined) {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Stripe webhook idempotency ledger
+//
+// Stripe delivers at-least-once (automatic retries) and a captured signed
+// payload can be replayed; without a ledger, a replayed
+// checkout.session.completed records the payment and membership twice.
+// Mirrors postpilot's stripe_events pattern.
+// ---------------------------------------------------------------------------
+
+const processedStripeEvents = new Set<string>();
+
+export async function recordStripeEvent(
+  eventId: string,
+  type: string
+): Promise<{ duplicate: boolean }> {
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase.from("stripe_events").insert({ id: eventId, type });
+    if (error) {
+      if (error.code === "23505") return { duplicate: true };
+      throw error;
+    }
+    return { duplicate: false };
+  }
+  // Dev/mock fallback: per-instance in-memory ledger.
+  if (processedStripeEvents.has(eventId)) return { duplicate: true };
+  processedStripeEvents.add(eventId);
+  return { duplicate: false };
+}
+
 // Auto-generate class instances from schedule templates for a date range (YYYY-MM-DD)
 export async function syncClassInstances(
   actor: DbActor,

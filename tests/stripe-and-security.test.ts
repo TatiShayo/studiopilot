@@ -329,6 +329,52 @@ describe("Stripe Checkout, Webhook Processing & API Security", () => {
       expect(renewalPay).toBeDefined();
       expect(renewalPay?.amount).toBe(59);
     });
+
+    it("ignores replayed events (idempotency ledger)", async () => {
+      const client = await db.clients.save({
+        first_name: "Replay",
+        last_name: "Victim",
+        email: "replay@example.com",
+        membership_tier: "Starter",
+        join_date: "2026-08-01",
+        is_active: false,
+      });
+
+      const webhookPayload = {
+        id: "cs_replay_test_001",
+        type: "checkout.session.completed",
+        data: {
+          object: {
+            client_reference_id: client.id,
+            customer: "cus_replay_test",
+            subscription: "sub_replay_test",
+            amount_total: 5900,
+            currency: "usd",
+          },
+        },
+      };
+
+      const post = () =>
+        stripeWebhookPOST(
+          new Request("http://localhost:3000/api/stripe/webhook", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(webhookPayload),
+          })
+        );
+
+      const first = await post();
+      expect(first.status).toBe(200);
+      expect((await first.json()).received).toBe(true);
+
+      const second = await post();
+      expect(second.status).toBe(200);
+      expect((await second.json()).duplicate).toBe(true);
+
+      // Exactly one payment recorded despite two deliveries.
+      const payments = await db.payments.list();
+      expect(payments.filter((p) => p.client_id === client.id).length).toBe(1);
+    });
   });
 
   describe("Payment Receipt Route Security", () => {

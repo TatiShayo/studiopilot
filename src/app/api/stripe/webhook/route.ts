@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { systemDb as db, dbFor } from "@/lib/db";
+import { systemDb as db, dbFor, recordStripeEvent } from "@/lib/db";
 import type { DbActor } from "@/lib/db";
 
 /**
@@ -59,8 +59,29 @@ export async function POST(request: Request) {
   // facade). There is no user session in a Stripe webhook; the request is
   // authenticated by the Stripe signature above. All user-facing routes use
   // dbFor(actor) instead.
-  const eventType = event.type;
-    const eventData = event.data?.object || {};
+
+  // Idempotency guard: record every processed event id before any side effect.
+  // A duplicate insert (unique violation 23505, or the in-memory ledger in
+  // dev) means Stripe retried or an attacker replayed a captured payload --
+  // ack and stop before writing a second payment/membership.
+  const eventId = typeof event.id === "string" && event.id ? event.id : null;
+  if (eventId) {
+    try {
+      const { duplicate } = await recordStripeEvent(eventId, String(event.type));
+      if (duplicate) {
+        console.log(`Stripe webhook duplicate ignored: ${eventId}`);
+        return NextResponse.json({ received: true, duplicate: true });
+      }
+    } catch (err) {
+      console.error("Webhook idempotency check failed:", err);
+      return NextResponse.json(
+        { error: "Webhook handler failed. Please check server logs." },
+        { status: 500 }
+      );
+    }
+  }
+
+  const eventType = event.type;    const eventData = event.data?.object || {};
 
     // Process event types
     switch (eventType) {
