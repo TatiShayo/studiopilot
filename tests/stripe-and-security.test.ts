@@ -340,5 +340,28 @@ describe("Stripe Checkout, Webhook Processing & API Security", () => {
       const json = await res.json();
       expect(json.error).toContain("Missing or invalid paymentId");
     });
+
+    it("returns 401 without an authenticated session in EVERY environment", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+
+      const req = new Request("http://localhost:3000/api/payments/receipt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paymentId: "pay-123" }),
+      });
+
+      const res = await receiptPOST(req);
+      expect(res.status).toBe(401);
+    });
+  });
+
+  describe("Outstanding Report Route Security", () => {
+    it("returns 401 without an authenticated session in EVERY environment", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+
+      const { POST } = await import("../src/app/api/payments/outstanding-report/route");
+      const res = await POST();
+      expect(res.status).toBe(401);
+    });
   });
 });

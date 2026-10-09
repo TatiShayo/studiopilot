@@ -23,8 +23,11 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
 
-    // Verify auth in production
-    if (!user && process.env.NODE_ENV === "production") {
+    // Always require an authenticated user. This route used to gate the check
+    // on NODE_ENV === 'production', i.e. it was unauthenticated on every dev,
+    // preview and self-hosted deployment while emailing receipts for ANY
+    // payment id.
+    if (!user) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -35,6 +38,13 @@ export async function POST(request: Request) {
       .single();
 
     if (!payment) {
+      return Response.json({ error: "Payment not found" }, { status: 404 });
+    }
+
+    // Ownership scoping: a receipt is readable only by the studio that owns
+    // the payment. Respond 404 (not 403) so the endpoint cannot be used to
+    // probe which payment ids exist.
+    if (payment.user_id !== user.id) {
       return Response.json({ error: "Payment not found" }, { status: 404 });
     }
 

@@ -10,16 +10,46 @@ export async function POST() {
       data: { user },
     } = await supabase.auth.getUser();
 
-    // Enforce authorization for financial report exports
-    if (!user && process.env.NODE_ENV === "production") {
+    // Always require an authenticated user. This route used to gate the check
+    // on NODE_ENV === 'production', i.e. it was unauthenticated on every dev,
+    // preview and self-hosted deployment — and the report it exports covers
+    // EVERY studio's expired memberships.
+    if (!user) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const today = new Date().toISOString().split("T")[0];
 
+    // Ownership scoping: resolve the caller's own clients first, then scope
+    // memberships/payments/clients to them. (clients.user_id is the studio
+    // owner; memberships carry no user_id of their own.)
+    const { data: ownClients } = await supabase
+      .from("clients")
+      .select("id")
+      .eq("user_id", user.id);
+
+    const ownClientIds = (ownClients ?? []).map((c: { id: string }) => c.id);
+
+    if (ownClientIds.length === 0) {
+      const pdfBuffer = await renderToBuffer(
+        OutstandingReportPDF({
+          date: new Date().toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }),
+          rows: [],
+          totalOutstanding: "KES 0",
+        })
+      );
+      const base64 = Buffer.from(pdfBuffer).toString("base64");
+      return Response.json({ pdf: base64, filename: `outstanding-balance-${today}.pdf` });
+    }
+
     const { data: expiredMemberships } = await supabase
       .from("memberships")
       .select("*")
+      .in("client_id", ownClientIds)
       .eq("status", "active")
       .lt("end_date", today);
 
