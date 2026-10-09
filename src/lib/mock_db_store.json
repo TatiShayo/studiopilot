@@ -6,14 +6,16 @@
       "name": "Downtown Sanctuary",
       "address": "123 Main St, Downtown",
       "timezone": "America/New_York",
-      "created_at": "2026-06-01T00:00:00Z"
+      "created_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "loc-2",
       "name": "Uptown Studio",
       "address": "456 Park Ave, Uptown",
       "timezone": "America/New_York",
-      "created_at": "2026-06-01T00:00:00Z"
+      "created_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     }
   ],
   "clients": [
@@ -26,7 +28,8 @@
       "membership_tier": "Starter",
       "join_date": "2026-01-15T10:00:00Z",
       "notes": "Prefers morning classes. Recovering from mild wrist injury.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-2",
@@ -37,7 +40,8 @@
       "membership_tier": "Pro",
       "join_date": "2026-02-10T09:30:00Z",
       "notes": "Interested in private coaching. Likes intense workouts.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-3",
@@ -48,7 +52,8 @@
       "membership_tier": "None",
       "join_date": "2026-03-01T14:00:00Z",
       "notes": "Always brings his own mat.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-4",
@@ -59,7 +64,8 @@
       "membership_tier": "VIP",
       "join_date": "2026-01-01T08:00:00Z",
       "notes": "Loyal client since day one. Prefers weekend slots.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-5",
@@ -70,7 +76,8 @@
       "membership_tier": "Studio",
       "join_date": "2026-04-12T11:15:00Z",
       "notes": "",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-6",
@@ -81,7 +88,8 @@
       "membership_tier": "Starter",
       "join_date": "2026-05-20T17:30:00Z",
       "notes": "Prefers evening sessions.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-7",
@@ -92,7 +100,8 @@
       "membership_tier": "None",
       "join_date": "2026-06-01T12:00:00Z",
       "notes": "Temporarily paused due to travel.",
-      "is_active": false
+      "is_active": false,
+      "user_id": "dev-user"
     },
     {
       "id": "client-8",
@@ -103,7 +112,8 @@
       "membership_tier": "Pro",
       "join_date": "2026-03-15T09:00:00Z",
       "notes": "Loves yoga flow, does not like loud music.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-9",
@@ -114,7 +124,8 @@
       "membership_tier": "Studio",
       "join_date": "2026-02-28T15:45:00Z",
       "notes": "Life finds a way. Prefers hot yoga.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-10",
@@ -125,7 +136,8 @@
       "membership_tier": "None",
       "join_date": "2026-05-05T10:30:00Z",
       "notes": "",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-11",
@@ -136,7 +148,8 @@
       "membership_tier": "Starter",
       "join_date": "2026-04-01T08:00:00Z",
       "notes": "6 degrees of scheduling.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-12",
@@ -147,7 +160,8 @@
       "membership_tier": "VIP",
       "join_date": "2026-01-10T09:00:00Z",
       "notes": "Extremely active, high fitness level.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-13",
@@ -158,7 +172,8 @@
       "membership_tier": "None",
       "join_date": "2026-06-15T16:00:00Z",
       "notes": "Prefers boxing/HIIT.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-14",
@@ -169,7 +184,8 @@
       "membership_tier": "Pro",
       "join_date": "2026-03-22T11:00:00Z",
       "notes": "Enjoys slow-paced stretching classes.",
-      "is_active": true
+      "is_active": true,
+      "user_id": "dev-user"
     },
     {
       "id": "client-15",
@@ -180,7 +196,8 @@
       "membership_tier": "None",
       "join_date": "2026-05-18T14:30:00Z",
       "notes": "Prefers aesthetics and design workshops.",
-      "is_active": false
+      "is_active": false,
+      "user_id": "dev-user"
     },
     {
       "first_name": "Test",
@@ -190,7 +207,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:06.680Z",
-      "id": "client-wq1zmsc9d"
+      "id": "client-wq1zmsc9d",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Active",
@@ -200,7 +218,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:06.701Z",
-      "id": "client-biwg4if92"
+      "id": "client-biwg4if92",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Canceling",
@@ -210,7 +229,8 @@
       "membership_tier": "Studio",
       "is_active": true,
       "created_at": "2026-08-14T18:45:06.716Z",
-      "id": "client-tlbeegckn"
+      "id": "client-tlbeegckn",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Renewal",
@@ -220,7 +240,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:06.727Z",
-      "id": "client-bbu39h2z5"
+      "id": "client-bbu39h2z5",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Test",
@@ -230,7 +251,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:37.653Z",
-      "id": "client-mfe1jt3gp"
+      "id": "client-mfe1jt3gp",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Active",
@@ -240,7 +262,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:37.689Z",
-      "id": "client-l42pdyp2p"
+      "id": "client-l42pdyp2p",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Canceling",
@@ -250,7 +273,8 @@
       "membership_tier": "Studio",
       "is_active": true,
       "created_at": "2026-08-14T18:45:37.714Z",
-      "id": "client-xj2d45bc8"
+      "id": "client-xj2d45bc8",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Renewal",
@@ -260,7 +284,8 @@
       "membership_tier": "Pro",
       "is_active": true,
       "created_at": "2026-08-14T18:45:37.725Z",
-      "id": "client-wt3bbdt6x"
+      "id": "client-wt3bbdt6x",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Test",
@@ -270,7 +295,8 @@
       "membership_tier": "Pro",
       "join_date": "2026-08-01",
       "is_active": true,
-      "id": "client-8bemavkc0"
+      "id": "client-8bemavkc0",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Active",
@@ -280,7 +306,8 @@
       "membership_tier": "Pro",
       "join_date": "2026-08-01",
       "is_active": true,
-      "id": "client-g6aga2p9u"
+      "id": "client-g6aga2p9u",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Canceling",
@@ -290,7 +317,8 @@
       "membership_tier": "Studio",
       "join_date": "2026-08-01",
       "is_active": true,
-      "id": "client-ucn27fh9p"
+      "id": "client-ucn27fh9p",
+      "user_id": "dev-user"
     },
     {
       "first_name": "Renewal",
@@ -300,7 +328,492 @@
       "membership_tier": "Pro",
       "join_date": "2026-07-01",
       "is_active": true,
-      "id": "client-23z5aba3o"
+      "id": "client-23z5aba3o",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-5vsx9hkor",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-12gx846sv",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-pkc131olt",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-5uir91h5t",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-6k6l2k1c2",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-xfb4cik5z",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-ukj8k59m4",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-j458q7vhh",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-3jkddfgqe",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-90sh1uf25",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-atq89h4df",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-arpc49pop",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-mrnadtnwq",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-3l9e68rmv",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-wrzb30e6a",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-pzzu0oeqy",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-5n85oewwa",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-xpr1ldb1g",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-ypzjhares",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-wqn0m8djv",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-bf56iufto",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-2v800f8qx",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-7s5fmm5p7",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-xxno9vy4u",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-muw5wn404",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-92lqr190f",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-lowvfyo2d",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-9qpvofgo5",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-f6euv90pd",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-xcjupf200",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-vvg407sp6",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-ka4ny75gr",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-qvoxb1k2w",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-9c1ds2orc",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-349b82wu4",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-0q5x3czwb",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-3t3facas4",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-jcj7swnmx",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-x4pn5v32b",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-n7muhuwcs",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Test",
+      "last_name": "Subscriber",
+      "email": "subscriber@example.com",
+      "phone": "555-0199",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-g0lrcx3n6",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Active",
+      "last_name": "Member",
+      "email": "active@example.com",
+      "phone": "555-0200",
+      "membership_tier": "Pro",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-bpl36tuzq",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Canceling",
+      "last_name": "Client",
+      "email": "cancel@example.com",
+      "phone": "555-0201",
+      "membership_tier": "Studio",
+      "join_date": "2026-08-01",
+      "is_active": true,
+      "id": "client-pf13k1iz2",
+      "user_id": "dev-user"
+    },
+    {
+      "first_name": "Renewal",
+      "last_name": "Client",
+      "email": "renewal@example.com",
+      "phone": "555-0202",
+      "membership_tier": "Pro",
+      "join_date": "2026-07-01",
+      "is_active": true,
+      "id": "client-z3qf19tu3",
+      "user_id": "dev-user"
     }
   ],
   "class_types": [
@@ -311,7 +824,8 @@
       "duration_minutes": 60,
       "capacity": 10,
       "price": 25,
-      "color": "#14b8a6"
+      "color": "#14b8a6",
+      "user_id": "dev-user"
     },
     {
       "id": "ct-2",
@@ -320,7 +834,8 @@
       "duration_minutes": 45,
       "capacity": 12,
       "price": 20,
-      "color": "#f43f5e"
+      "color": "#f43f5e",
+      "user_id": "dev-user"
     },
     {
       "id": "ct-3",
@@ -329,7 +844,8 @@
       "duration_minutes": 50,
       "capacity": 8,
       "price": 35,
-      "color": "#3b82f6"
+      "color": "#3b82f6",
+      "user_id": "dev-user"
     }
   ],
   "staff": [
@@ -339,7 +855,8 @@
       "email": "sarah@studiopilot.com",
       "specialties": "Vinyasa Flow, Yin Yoga, Pilates",
       "is_active": true,
-      "created_at": "2026-06-01T00:00:00Z"
+      "created_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "staff-2",
@@ -347,7 +864,8 @@
       "email": "marcus@studiopilot.com",
       "specialties": "HIIT, Strength Training, Kettlebell",
       "is_active": true,
-      "created_at": "2026-06-01T00:00:00Z"
+      "created_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "staff-3",
@@ -355,7 +873,8 @@
       "email": "elena@studiopilot.com",
       "specialties": "Reformer Pilates, Barre, Stretch",
       "is_active": true,
-      "created_at": "2026-06-01T00:00:00Z"
+      "created_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     }
   ],
   "class_schedule": [
@@ -367,7 +886,8 @@
       "end_time": "10:00",
       "location_id": "loc-1",
       "is_recurring": true,
-      "day_of_week": 1
+      "day_of_week": 1,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-2",
@@ -377,7 +897,8 @@
       "end_time": "12:45",
       "location_id": "loc-1",
       "is_recurring": true,
-      "day_of_week": 1
+      "day_of_week": 1,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-3",
@@ -387,7 +908,8 @@
       "end_time": "10:50",
       "location_id": "loc-2",
       "is_recurring": true,
-      "day_of_week": 2
+      "day_of_week": 2,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-4",
@@ -397,7 +919,8 @@
       "end_time": "10:00",
       "location_id": "loc-1",
       "is_recurring": true,
-      "day_of_week": 3
+      "day_of_week": 3,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-5",
@@ -407,7 +930,8 @@
       "end_time": "18:45",
       "location_id": "loc-1",
       "is_recurring": true,
-      "day_of_week": 4
+      "day_of_week": 4,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-6",
@@ -417,7 +941,8 @@
       "end_time": "10:50",
       "location_id": "loc-2",
       "is_recurring": true,
-      "day_of_week": 5
+      "day_of_week": 5,
+      "user_id": "dev-user"
     },
     {
       "id": "sched-7",
@@ -427,7 +952,8 @@
       "end_time": "09:30",
       "location_id": "loc-2",
       "is_recurring": true,
-      "day_of_week": 6
+      "day_of_week": 6,
+      "user_id": "dev-user"
     }
   ],
   "class_instances": [
@@ -436,98 +962,112 @@
       "class_schedule_id": "sched-1",
       "date": "2026-06-29",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-2",
       "class_schedule_id": "sched-2",
       "date": "2026-06-29",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-3",
       "class_schedule_id": "sched-3",
       "date": "2026-06-30",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-4",
       "class_schedule_id": "sched-4",
       "date": "2026-07-01",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-5",
       "class_schedule_id": "sched-5",
       "date": "2026-07-02",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-6",
       "class_schedule_id": "sched-6",
       "date": "2026-07-03",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-7",
       "class_schedule_id": "sched-7",
       "date": "2026-07-04",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-8",
       "class_schedule_id": "sched-1",
       "date": "2026-07-06",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-9",
       "class_schedule_id": "sched-2",
       "date": "2026-07-06",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-10",
       "class_schedule_id": "sched-3",
       "date": "2026-07-07",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-11",
       "class_schedule_id": "sched-4",
       "date": "2026-07-08",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-12",
       "class_schedule_id": "sched-5",
       "date": "2026-07-09",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-13",
       "class_schedule_id": "sched-6",
       "date": "2026-07-10",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     },
     {
       "id": "inst-14",
       "class_schedule_id": "sched-7",
       "date": "2026-07-11",
       "is_cancelled": false,
-      "cancellation_reason": ""
+      "cancellation_reason": "",
+      "user_id": "dev-user"
     }
   ],
   "bookings": [
@@ -536,70 +1076,80 @@
       "client_id": "client-1",
       "class_instance_id": "inst-1",
       "status": "booked",
-      "booked_at": "2026-06-28T09:00:00Z"
+      "booked_at": "2026-06-28T09:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-2",
       "client_id": "client-2",
       "class_instance_id": "inst-1",
       "status": "booked",
-      "booked_at": "2026-06-28T10:00:00Z"
+      "booked_at": "2026-06-28T10:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-3",
       "client_id": "client-3",
       "class_instance_id": "inst-1",
       "status": "booked",
-      "booked_at": "2026-06-28T11:00:00Z"
+      "booked_at": "2026-06-28T11:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-4",
       "client_id": "client-4",
       "class_instance_id": "inst-1",
       "status": "booked",
-      "booked_at": "2026-06-28T12:00:00Z"
+      "booked_at": "2026-06-28T12:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-5",
       "client_id": "client-5",
       "class_instance_id": "inst-2",
       "status": "booked",
-      "booked_at": "2026-06-28T14:00:00Z"
+      "booked_at": "2026-06-28T14:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-6",
       "client_id": "client-8",
       "class_instance_id": "inst-2",
       "status": "booked",
-      "booked_at": "2026-06-28T14:30:00Z"
+      "booked_at": "2026-06-28T14:30:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-7",
       "client_id": "client-10",
       "class_instance_id": "inst-2",
       "status": "booked",
-      "booked_at": "2026-06-28T15:00:00Z"
+      "booked_at": "2026-06-28T15:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-8",
       "client_id": "client-9",
       "class_instance_id": "inst-3",
       "status": "booked",
-      "booked_at": "2026-06-29T08:00:00Z"
+      "booked_at": "2026-06-29T08:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-9",
       "client_id": "client-12",
       "class_instance_id": "inst-3",
       "status": "booked",
-      "booked_at": "2026-06-29T08:15:00Z"
+      "booked_at": "2026-06-29T08:15:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "bk-10",
       "client_id": "client-14",
       "class_instance_id": "inst-3",
       "status": "booked",
-      "booked_at": "2026-06-29T09:00:00Z"
+      "booked_at": "2026-06-29T09:00:00Z",
+      "user_id": "dev-user"
     }
   ],
   "payments": [
@@ -610,7 +1160,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
-      "paid_at": "2026-06-15T00:00:00Z"
+      "paid_at": "2026-06-15T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-2",
@@ -619,7 +1170,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
-      "paid_at": "2026-06-10T00:00:00Z"
+      "paid_at": "2026-06-10T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-3",
@@ -628,7 +1180,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
-      "paid_at": "2026-06-01T00:00:00Z"
+      "paid_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-4",
@@ -637,7 +1190,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
-      "paid_at": "2026-06-12T00:00:00Z"
+      "paid_at": "2026-06-12T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-5",
@@ -646,7 +1200,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
-      "paid_at": "2026-06-15T00:00:00Z"
+      "paid_at": "2026-06-15T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-6",
@@ -655,7 +1210,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
-      "paid_at": "2026-06-28T00:00:00Z"
+      "paid_at": "2026-06-28T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-7",
@@ -664,7 +1220,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Studio Membership Renewal",
-      "paid_at": "2026-06-10T00:00:00Z"
+      "paid_at": "2026-06-10T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-8",
@@ -673,7 +1230,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Pro Membership Renewal",
-      "paid_at": "2026-06-22T00:00:00Z"
+      "paid_at": "2026-06-22T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-9",
@@ -682,7 +1240,8 @@
       "currency": "USD",
       "method": "cash",
       "description": "Vinyasa Flow Drop-in",
-      "paid_at": "2026-06-20T00:00:00Z"
+      "paid_at": "2026-06-20T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-10",
@@ -691,7 +1250,8 @@
       "currency": "USD",
       "method": "M-Pesa",
       "description": "HIIT Cardio Drop-in",
-      "paid_at": "2026-06-22T00:00:00Z"
+      "paid_at": "2026-06-22T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-11",
@@ -700,7 +1260,8 @@
       "currency": "USD",
       "method": "cash",
       "description": "Reformer Pilates Drop-in",
-      "paid_at": "2026-06-24T00:00:00Z"
+      "paid_at": "2026-06-24T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-12",
@@ -709,7 +1270,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
-      "paid_at": "2026-06-20T00:00:00Z"
+      "paid_at": "2026-06-20T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "id": "pay-13",
@@ -718,7 +1280,8 @@
       "currency": "USD",
       "method": "card",
       "description": "Starter Membership Renewal",
-      "paid_at": "2026-06-01T00:00:00Z"
+      "paid_at": "2026-06-01T00:00:00Z",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-wq1zmsc9d",
@@ -727,7 +1290,8 @@
       "method": "card",
       "description": "Stripe Subscription (cs_test_12345)",
       "paid_at": "2026-08-14T18:45:06.692Z",
-      "id": "pay-m88b0iid9"
+      "id": "pay-m88b0iid9",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-bbu39h2z5",
@@ -736,7 +1300,8 @@
       "method": "card",
       "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
       "paid_at": "2026-08-14T18:45:06.735Z",
-      "id": "pay-1jzl7tisl"
+      "id": "pay-1jzl7tisl",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-mfe1jt3gp",
@@ -745,7 +1310,8 @@
       "method": "card",
       "description": "Stripe Subscription (cs_test_12345)",
       "paid_at": "2026-08-14T18:45:37.679Z",
-      "id": "pay-ibg5b0nr2"
+      "id": "pay-ibg5b0nr2",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-bbu39h2z5",
@@ -754,7 +1320,8 @@
       "method": "card",
       "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
       "paid_at": "2026-08-14T18:45:37.735Z",
-      "id": "pay-s9q99mg8b"
+      "id": "pay-s9q99mg8b",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-8bemavkc0",
@@ -763,7 +1330,8 @@
       "method": "card",
       "description": "Stripe Subscription (cs_test_12345)",
       "paid_at": "2026-08-14T18:48:15.125Z",
-      "id": "pay-w3hkhu6ru"
+      "id": "pay-w3hkhu6ru",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-bbu39h2z5",
@@ -772,7 +1340,226 @@
       "method": "card",
       "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
       "paid_at": "2026-08-14T18:48:15.168Z",
-      "id": "pay-6pjg3odol"
+      "id": "pay-6pjg3odol",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-5vsx9hkor",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T13:46:06.686Z",
+      "id": "pay-mtgmev4jc",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T13:46:06.730Z",
+      "id": "pay-6lau9dyn1",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-6k6l2k1c2",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T13:47:00.605Z",
+      "id": "pay-jp2hgnl7y",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T13:47:00.656Z",
+      "id": "pay-brd07lrh2",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-3jkddfgqe",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T13:53:21.287Z",
+      "id": "pay-k0jhc8wiz",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T13:53:21.323Z",
+      "id": "pay-vtltob9z4",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-mrnadtnwq",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:03:02.483Z",
+      "id": "pay-pcvidvdhw",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:03:02.518Z",
+      "id": "pay-5nvuew8fd",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-5n85oewwa",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:04:07.419Z",
+      "id": "pay-i0bg3q1bm",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:04:07.455Z",
+      "id": "pay-fdoipnvm2",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bf56iufto",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:05:26.543Z",
+      "id": "pay-vsy4acbj7",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:05:26.632Z",
+      "id": "pay-ztsja2s81",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-muw5wn404",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:09:42.832Z",
+      "id": "pay-y9spo1qq4",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:09:42.890Z",
+      "id": "pay-98jrdevpd",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-f6euv90pd",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:10:40.518Z",
+      "id": "pay-5c858umig",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:10:40.562Z",
+      "id": "pay-sim2tib3u",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-qvoxb1k2w",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:35:27.326Z",
+      "id": "pay-spini8cnq"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:35:27.403Z",
+      "id": "pay-19gkqoqp5"
+    },
+    {
+      "client_id": "client-3t3facas4",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:44:11.531Z",
+      "id": "pay-paxnrivr5",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:44:12.049Z",
+      "id": "pay-8fthgi0j6",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-g0lrcx3n6",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Subscription (cs_test_12345)",
+      "paid_at": "2026-10-09T14:47:24.608Z",
+      "id": "pay-c8dlllxn7",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bbu39h2z5",
+      "amount": 59,
+      "currency": "USD",
+      "method": "card",
+      "description": "Stripe Renewal Invoice (in_renewal_invoice_123)",
+      "paid_at": "2026-10-09T14:47:24.816Z",
+      "id": "pay-spfb0odz6",
+      "user_id": "dev-user"
     }
   ],
   "memberships": [
@@ -783,7 +1570,8 @@
       "price": 29,
       "billing_cycle": "monthly",
       "start_date": "2026-01-15",
-      "stripe_subscription_id": "sub_1"
+      "stripe_subscription_id": "sub_1",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-2",
@@ -792,7 +1580,8 @@
       "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-02-10",
-      "stripe_subscription_id": "sub_2"
+      "stripe_subscription_id": "sub_2",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-3",
@@ -801,7 +1590,8 @@
       "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-01-01",
-      "stripe_subscription_id": "sub_3"
+      "stripe_subscription_id": "sub_3",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-4",
@@ -810,7 +1600,8 @@
       "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-04-12",
-      "stripe_subscription_id": "sub_4"
+      "stripe_subscription_id": "sub_4",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-5",
@@ -819,7 +1610,8 @@
       "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-03-15",
-      "stripe_subscription_id": "sub_5"
+      "stripe_subscription_id": "sub_5",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-6",
@@ -828,7 +1620,8 @@
       "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-02-28",
-      "stripe_subscription_id": "sub_6"
+      "stripe_subscription_id": "sub_6",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-7",
@@ -837,7 +1630,8 @@
       "price": 99,
       "billing_cycle": "monthly",
       "start_date": "2026-01-10",
-      "stripe_subscription_id": "sub_7"
+      "stripe_subscription_id": "sub_7",
+      "user_id": "dev-user"
     },
     {
       "id": "memb-8",
@@ -846,7 +1640,8 @@
       "price": 59,
       "billing_cycle": "monthly",
       "start_date": "2026-03-22",
-      "stripe_subscription_id": "sub_8"
+      "stripe_subscription_id": "sub_8",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-wq1zmsc9d",
@@ -856,7 +1651,8 @@
       "start_date": "2026-08-14",
       "stripe_subscription_id": "sub_test_sub_456",
       "status": "active",
-      "id": "memb-jtv2h21lb"
+      "id": "memb-jtv2h21lb",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-biwg4if92",
@@ -866,7 +1662,8 @@
       "start_date": "2026-08-01",
       "stripe_subscription_id": "sub_update_test_123",
       "status": "past_due",
-      "id": "memb-b4l6g9ogz"
+      "id": "memb-b4l6g9ogz",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-tlbeegckn",
@@ -877,7 +1674,8 @@
       "stripe_subscription_id": "sub_delete_test_789",
       "status": "canceled",
       "id": "memb-hsj1hlb0q",
-      "end_date": "2026-08-14"
+      "end_date": "2026-10-09",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-bbu39h2z5",
@@ -887,7 +1685,8 @@
       "start_date": "2026-07-01",
       "stripe_subscription_id": "sub_renewal_999",
       "status": "active",
-      "id": "memb-q1weiwqpz"
+      "id": "memb-q1weiwqpz",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-mfe1jt3gp",
@@ -897,7 +1696,8 @@
       "start_date": "2026-08-14",
       "stripe_subscription_id": "sub_test_sub_456",
       "status": "active",
-      "id": "memb-ryv680zyi"
+      "id": "memb-ryv680zyi",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-l42pdyp2p",
@@ -907,7 +1707,8 @@
       "start_date": "2026-08-01",
       "stripe_subscription_id": "sub_update_test_123",
       "status": "active",
-      "id": "memb-j4pv1hp8m"
+      "id": "memb-j4pv1hp8m",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-xj2d45bc8",
@@ -917,7 +1718,8 @@
       "start_date": "2026-08-01",
       "stripe_subscription_id": "sub_delete_test_789",
       "status": "active",
-      "id": "memb-t887fp1s8"
+      "id": "memb-t887fp1s8",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-wt3bbdt6x",
@@ -927,7 +1729,8 @@
       "start_date": "2026-07-01",
       "stripe_subscription_id": "sub_renewal_999",
       "status": "active",
-      "id": "memb-qwnx3to7b"
+      "id": "memb-qwnx3to7b",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-8bemavkc0",
@@ -937,7 +1740,8 @@
       "start_date": "2026-08-14",
       "stripe_subscription_id": "sub_test_sub_456",
       "status": "active",
-      "id": "memb-75ypxxa9u"
+      "id": "memb-75ypxxa9u",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-g6aga2p9u",
@@ -947,7 +1751,8 @@
       "start_date": "2026-08-01",
       "stripe_subscription_id": "sub_update_test_123",
       "status": "active",
-      "id": "memb-i4c2r7o6u"
+      "id": "memb-i4c2r7o6u",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-ucn27fh9p",
@@ -957,7 +1762,8 @@
       "start_date": "2026-08-01",
       "stripe_subscription_id": "sub_delete_test_789",
       "status": "active",
-      "id": "memb-eakncw93c"
+      "id": "memb-eakncw93c",
+      "user_id": "dev-user"
     },
     {
       "client_id": "client-23z5aba3o",
@@ -967,7 +1773,491 @@
       "start_date": "2026-07-01",
       "stripe_subscription_id": "sub_renewal_999",
       "status": "active",
-      "id": "memb-74bql3ddu"
+      "id": "memb-74bql3ddu",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-5vsx9hkor",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-bpr26ok44",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-12gx846sv",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-hyw6r4zc4",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-pkc131olt",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-u8hoaveqo",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-5uir91h5t",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-1jd2j7xk4",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-6k6l2k1c2",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-b1mns84fx",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-xfb4cik5z",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-6jp06lle0",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-ukj8k59m4",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-f77ey0wqa",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-j458q7vhh",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-elscx749d",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-3jkddfgqe",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-puh86vz6a",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-90sh1uf25",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-1q1z9bzgj",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-atq89h4df",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-tabz5xw2g",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-arpc49pop",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-auj8t457i",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-mrnadtnwq",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-j9cle3v2e",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-3l9e68rmv",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-43k4891cs",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-wrzb30e6a",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-1tosmzl8x",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-pzzu0oeqy",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-7dc6f6ypy",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-5n85oewwa",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-gtf0uqj9f",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-xpr1ldb1g",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-ntm1jur92",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-ypzjhares",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-9r7xjej7t",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-wqn0m8djv",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-2tm71y81s",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bf56iufto",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-a79cpd038",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-2v800f8qx",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-p7x5ml62j",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-7s5fmm5p7",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-s53v5eshl",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-xxno9vy4u",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-cl9jtcnb4",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-muw5wn404",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-1f93qi12q",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-92lqr190f",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-8pnh6orub",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-lowvfyo2d",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-6ubqjjm1l",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-9qpvofgo5",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-a1tg8brb3",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-f6euv90pd",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-wwmeessba",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-xcjupf200",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-shgsyemtr",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-vvg407sp6",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-k7cjxzlbp",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-ka4ny75gr",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-s5q1x3t3b",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-qvoxb1k2w",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-6b5wsrjsn"
+    },
+    {
+      "client_id": "client-9c1ds2orc",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-stcq5orm3",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-349b82wu4",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-wlolslgb1",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-0q5x3czwb",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-ilggq3fpn",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-3t3facas4",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-i6ggixksl",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-jcj7swnmx",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-fouep9k79",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-x4pn5v32b",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-leqhhhy4q",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-n7muhuwcs",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-gawlyx8ys",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-g0lrcx3n6",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-10-09",
+      "stripe_subscription_id": "sub_test_sub_456",
+      "status": "active",
+      "id": "memb-svtgqz7e7",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-bpl36tuzq",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_update_test_123",
+      "status": "active",
+      "id": "memb-ahpx2r82n",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-pf13k1iz2",
+      "plan_name": "Studio",
+      "price": 99,
+      "billing_cycle": "monthly",
+      "start_date": "2026-08-01",
+      "stripe_subscription_id": "sub_delete_test_789",
+      "status": "active",
+      "id": "memb-26n6zt0uz",
+      "user_id": "dev-user"
+    },
+    {
+      "client_id": "client-z3qf19tu3",
+      "plan_name": "Pro",
+      "price": 59,
+      "billing_cycle": "monthly",
+      "start_date": "2026-07-01",
+      "stripe_subscription_id": "sub_renewal_999",
+      "status": "active",
+      "id": "memb-jb7zxpm5f",
+      "user_id": "dev-user"
     }
   ]
 }

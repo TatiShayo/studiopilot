@@ -9,7 +9,8 @@ delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 // The Stripe checkout route now resolves the caller via the Supabase session;
-// stub it so route tests run without a Next request scope.
+// stub it so route tests run without a Next request scope. The session user is
+// the dev tenant that owns the seeded mock store.
 const mockGetUser = vi.fn();
 
 vi.mock("@/lib/supabase/server", () => ({
@@ -23,7 +24,7 @@ vi.mock("next/cache", () => ({
 }));
 
 // Import our system components
-import { db, readMockDB, writeMockDB, MockDBStore, ClassInstance, ClassSchedule, ClassType } from '../src/lib/db';
+import { dbFor, readMockDB, writeMockDB, MockDBStore, ClassInstance, ClassSchedule, ClassType } from '../src/lib/db';
 import { 
   bookClassAction, 
   cancelBookingAction, 
@@ -37,6 +38,10 @@ const MOCK_DB_PATH = path.join(process.cwd(), 'src', 'lib', 'mock_db_store.json'
 const BACKUP_DB_PATH = path.join(process.cwd(), 'src', 'lib', 'mock_db_store.json.backup');
 
 let backupExists = false;
+
+// The db facade is actor-scoped; the seeded mock store belongs to this dev tenant.
+const TEST_ACTOR = { userId: 'dev-user' };
+const db = dbFor(TEST_ACTOR);
 
 // Helper to calculate hours taught from DB arrays, mirroring staff-client.tsx
 function calculateHoursTaught(
@@ -61,7 +66,7 @@ function calculateHoursTaught(
 }
 
 before(() => {
-  mockGetUser.mockResolvedValue({ data: { user: { id: "test-user" }, error: null } });
+  mockGetUser.mockResolvedValue({ data: { user: { id: "dev-user" }, error: null } });
   if (fs.existsSync(MOCK_DB_PATH)) {
     fs.copyFileSync(MOCK_DB_PATH, BACKUP_DB_PATH);
     backupExists = true;

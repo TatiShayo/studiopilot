@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { 
-  db, 
-  syncClassInstances, 
-  Client, 
-  Payment, 
-  Booking, 
-  ClassInstance, 
-  ClassSchedule, 
-  ClassType, 
-  Staff 
+import {
+  dbFor,
+  syncClassInstances,
+  Client,
+  Payment,
+  Booking,
+  ClassInstance,
+  ClassSchedule,
+  ClassType,
+  Staff
 } from "@/lib/db";
+import { requireActor } from "@/lib/auth";
 import { 
   Users, 
   TrendingUp, 
@@ -25,8 +26,11 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
+  const actor = await requireActor();
+  const db = dbFor(actor);
+
   // Sync classes for the current period (June 29 to July 12, 2026) to make sure instances exist
-  await syncClassInstances("2026-06-29", "2026-07-12");
+  await syncClassInstances(actor, "2026-06-29", "2026-07-12");
 
   // Load all raw data
   const clients = await db.clients.list();

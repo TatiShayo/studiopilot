@@ -3,7 +3,11 @@ import { GET as stripeCheckoutGET, POST as stripeCheckoutPOST, getSafeReturnPath
 import { POST as stripeWebhookPOST } from "../src/app/api/stripe/webhook/route";
 import { POST as receiptPOST } from "../src/app/api/payments/receipt/route";
 import { NextRequest } from "next/server";
-import { db } from "../src/lib/db";
+import { dbFor } from "../src/lib/db";
+
+// The db facade is actor-scoped; the seeded mock store belongs to this dev tenant.
+const TEST_ACTOR = { userId: "dev-user" };
+const db = dbFor(TEST_ACTOR);
 
 // The checkout route now resolves the caller via the Supabase session
 // (createClient from @/lib/supabase/server). Stub the session so route tests
@@ -19,7 +23,7 @@ vi.mock("@/lib/supabase/server", () => ({
 
 describe("Stripe Checkout, Webhook Processing & API Security", () => {
   beforeEach(async () => {
-    mockGetUser.mockResolvedValue({ data: { user: { id: "test-user" }, error: null } });
+    mockGetUser.mockResolvedValue({ data: { user: { id: "dev-user" }, error: null } });
     // Reset mock DB before tests
   });
 

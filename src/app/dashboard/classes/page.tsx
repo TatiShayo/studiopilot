@@ -1,11 +1,15 @@
-import { db, syncClassInstances } from "@/lib/db";
+import { dbFor, syncClassInstances } from "@/lib/db";
+import { requireActor } from "@/lib/auth";
 import ClassesManager from "./classes-manager";
 
 export const dynamic = "force-dynamic";
 
 export default async function ClassesPage() {
+  const actor = await requireActor();
+  const db = dbFor(actor);
+
   // Sync recurring schedule slots for the current 2-week calendar view
-  await syncClassInstances("2026-06-29", "2026-07-12");
+  await syncClassInstances(actor, "2026-06-29", "2026-07-12");
 
   // Load all required scheduling data
   const clients = await db.clients.list();

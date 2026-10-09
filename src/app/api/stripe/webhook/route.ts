@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { db } from "@/lib/db";
+import { systemDb as db, dbFor } from "@/lib/db";
+import type { DbActor } from "@/lib/db";
+
+/**
+ * The owning tenant for a row, so webhook writes are stamped with the right
+ * user_id instead of landing unowned. Null for legacy/unmigrated rows.
+ */
+function actorFor(row: { user_id?: string } | null | undefined): DbActor | null {
+  return row?.user_id ? { userId: row.user_id } : null;
+}
 
 export async function POST(request: Request) {
   try {
@@ -46,7 +55,11 @@ export async function POST(request: Request) {
       }
     }
 
-    const eventType = event.type;
+    // NOTE: this route uses systemDb (the explicitly-unscoped service-role
+  // facade). There is no user session in a Stripe webhook; the request is
+  // authenticated by the Stripe signature above. All user-facing routes use
+  // dbFor(actor) instead.
+  const eventType = event.type;
     const eventData = event.data?.object || {};
 
     // Process event types
@@ -63,17 +76,18 @@ export async function POST(request: Request) {
         if (clientId) {
           const client = await db.clients.get(clientId);
           if (client) {
+            const scoped = actorFor(client) ? dbFor(actorFor(client)!) : db;
             let tier = "Starter";
             if (amountTotal >= 99) tier = "Studio";
             else if (amountTotal >= 59) tier = "Pro";
 
-            await db.clients.save({
+            await scoped.clients.save({
               ...client,
               membership_tier: tier,
               is_active: true,
             });
 
-            await db.memberships.save({
+            await scoped.memberships.save({
               client_id: clientId,
               plan_name: tier,
               price: amountTotal,
@@ -84,7 +98,8 @@ export async function POST(request: Request) {
             });
           }
 
-          await db.payments.save({
+          const writer = actorFor(client) ? dbFor(actorFor(client)!) : db;
+          await writer.payments.save({
             client_id: clientId,
             amount: amountTotal,
             currency: session.currency?.toUpperCase() || "USD",
@@ -110,11 +125,12 @@ export async function POST(request: Request) {
         );
 
         if (membership) {
+          const scoped = actorFor(membership) ? dbFor(actorFor(membership)!) : db;
           let mappedStatus: "active" | "canceled" | "past_due" = "active";
           if (status === "canceled" || status === "unpaid") mappedStatus = "canceled";
           else if (status === "past_due") mappedStatus = "past_due";
 
-          await db.memberships.save({
+          await scoped.memberships.save({
             ...membership,
             status: mappedStatus as any,
           });
@@ -133,7 +149,8 @@ export async function POST(request: Request) {
         );
 
         if (membership) {
-          await db.memberships.save({
+          const scoped = actorFor(membership) ? dbFor(actorFor(membership)!) : db;
+          await scoped.memberships.save({
             ...membership,
             status: "canceled" as any,
             end_date: new Date().toISOString().split("T")[0],
@@ -156,7 +173,8 @@ export async function POST(request: Request) {
         );
 
         if (membership && amountPaid > 0) {
-          await db.payments.save({
+          const scoped = actorFor(membership) ? dbFor(actorFor(membership)!) : db;
+          await scoped.payments.save({
             client_id: membership.client_id,
             amount: amountPaid,
             currency: invoice.currency?.toUpperCase() || "USD",
@@ -181,7 +199,8 @@ export async function POST(request: Request) {
         );
 
         if (membership) {
-          await db.memberships.save({
+          const scoped = actorFor(membership) ? dbFor(actorFor(membership)!) : db;
+          await scoped.memberships.save({
             ...membership,
             status: "past_due" as any,
           });

@@ -1,9 +1,13 @@
-import { db } from "@/lib/db";
+import { dbFor } from "@/lib/db";
+import { requireActor } from "@/lib/auth";
 import BillingClient from "./billing-client";
 
 export const dynamic = "force-dynamic";
 
 export default async function BillingPage() {
+  const actor = await requireActor();
+  const db = dbFor(actor);
+
   // Load data for billing details
   const clients = await db.clients.list();
   const payments = await db.payments.list();

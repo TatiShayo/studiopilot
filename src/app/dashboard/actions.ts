@@ -1,11 +1,14 @@
 "use server";
 
-import { db, Client, Payment, Membership, ClassType, ClassSchedule, Booking, Staff, ClassInstance } from "@/lib/db";
+import { dbFor, Client, Payment, Membership, ClassType, ClassSchedule, Booking, Staff, ClassInstance } from "@/lib/db";
+import { requireActor } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
 // 1. Client Actions
 export async function saveClientAction(clientData: Omit<Client, "id"> & { id?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const saved = await db.clients.save(clientData);
     revalidatePath("/dashboard/clients");
     revalidatePath("/dashboard");
@@ -18,6 +21,8 @@ export async function saveClientAction(clientData: Omit<Client, "id"> & { id?: s
 // 2. Billing & Payment Actions
 export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "paid_at"> & { id?: string, paid_at?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const paid_at = paymentData.paid_at || new Date().toISOString();
     const saved = await db.payments.save({
       ...paymentData,
@@ -52,6 +57,8 @@ export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "pai
 // 3. Membership Assignment Action
 export async function assignMembershipAction(membershipData: Omit<Membership, "id"> & { id?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const saved = await db.memberships.save(membershipData as Membership);
     
     // Update the client's membership tier to match the plan name
@@ -75,6 +82,8 @@ export async function assignMembershipAction(membershipData: Omit<Membership, "i
 // 4. Class Type Actions
 export async function saveClassTypeAction(classTypeData: Omit<ClassType, "id"> & { id?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const saved = await db.classTypes.save(classTypeData);
     revalidatePath("/dashboard/classes");
     return { success: true, classType: saved };
@@ -86,6 +95,8 @@ export async function saveClassTypeAction(classTypeData: Omit<ClassType, "id"> &
 // 5. Class Schedule Actions
 export async function saveClassScheduleAction(scheduleData: Omit<ClassSchedule, "id"> & { id?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     // Check for instructor shift overlap
     if (scheduleData.instructor_id) {
       const allSchedules = await db.classSchedule.list();
@@ -124,6 +135,8 @@ export async function saveClassScheduleAction(scheduleData: Omit<ClassSchedule, 
 // 6. Booking Actions (with double-booking check & capacity limit)
 export async function bookClassAction(bookingData: { client_id: string; class_instance_id: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     // 1. Get the class instance and schedule
     const instance = await db.classInstances.get(bookingData.class_instance_id);
     if (!instance) throw new Error("Class instance not found");
@@ -175,6 +188,8 @@ export async function bookClassAction(bookingData: { client_id: string; class_in
 // 7. Cancel Booking Action (triggers waitlist promotion)
 export async function cancelBookingAction(bookingId: string) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const booking = await db.bookings.get(bookingId);
     if (!booking) throw new Error("Booking not found");
 
@@ -210,6 +225,8 @@ export async function cancelBookingAction(bookingId: string) {
 // 8. Check-In Action
 export async function checkInBookingAction(bookingId: string, checkedIn: boolean) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const booking = await db.bookings.get(bookingId);
     if (!booking) throw new Error("Booking not found");
 
@@ -227,6 +244,8 @@ export async function checkInBookingAction(bookingId: string, checkedIn: boolean
 // 9. Staff Actions
 export async function saveStaffAction(staffData: Omit<Staff, "id"> & { id?: string }) {
   try {
+    const actor = await requireActor();
+    const db = dbFor(actor);
     const saved = await db.staff.save(staffData);
     revalidatePath("/dashboard/staff");
     revalidatePath("/dashboard");
