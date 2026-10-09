@@ -8,6 +8,16 @@ delete process.env.NEXT_PUBLIC_SUPABASE_URL;
 delete process.env.SUPABASE_SERVICE_ROLE_KEY;
 delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
+// The Stripe checkout route now resolves the caller via the Supabase session;
+// stub it so route tests run without a Next request scope.
+const mockGetUser = vi.fn();
+
+vi.mock("@/lib/supabase/server", () => ({
+  createClient: async () => ({
+    auth: { getUser: mockGetUser },
+  }),
+}));
+
 vi.mock("next/cache", () => ({
   revalidatePath: vi.fn(),
 }));
@@ -51,6 +61,7 @@ function calculateHoursTaught(
 }
 
 before(() => {
+  mockGetUser.mockResolvedValue({ data: { user: { id: "test-user" }, error: null } });
   if (fs.existsSync(MOCK_DB_PATH)) {
     fs.copyFileSync(MOCK_DB_PATH, BACKUP_DB_PATH);
     backupExists = true;

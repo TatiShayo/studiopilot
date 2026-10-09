@@ -1,12 +1,25 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { GET as stripeCheckoutGET, POST as stripeCheckoutPOST } from "../src/app/api/stripe/checkout/route";
+import { GET as stripeCheckoutGET, POST as stripeCheckoutPOST, getSafeReturnPath } from "../src/app/api/stripe/checkout/route";
 import { POST as stripeWebhookPOST } from "../src/app/api/stripe/webhook/route";
 import { POST as receiptPOST } from "../src/app/api/payments/receipt/route";
 import { NextRequest } from "next/server";
 import { db } from "../src/lib/db";
 
+// The checkout route now resolves the caller via the Supabase session
+// (createClient from @/lib/supabase/server). Stub the session so route tests
+// run without a Next request scope; individual tests override the user to
+// assert the 401 path.
+const mockGetUser = vi.fn();
+
+vi.mock("@/lib/supabase/server", () => ({
+  createClient: async () => ({
+    auth: { getUser: mockGetUser },
+  }),
+}));
+
 describe("Stripe Checkout, Webhook Processing & API Security", () => {
   beforeEach(async () => {
+    mockGetUser.mockResolvedValue({ data: { user: { id: "test-user" }, error: null } });
     // Reset mock DB before tests
   });
 
@@ -51,6 +64,75 @@ describe("Stripe Checkout, Webhook Processing & API Security", () => {
       expect(res.status).toBe(400);
       const json = await res.json();
       expect(json.error).toBe("Invalid JSON body");
+    });
+
+    it("GET /api/stripe/checkout returns 401 without an authenticated session", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+
+      const req = new NextRequest("http://localhost:3000/api/stripe/checkout?lookup_key=price_starter");
+      const res = await stripeCheckoutGET(req);
+
+      expect(res.status).toBe(401);
+    });
+
+    it("POST /api/stripe/checkout returns 401 without an authenticated session", async () => {
+      mockGetUser.mockResolvedValue({ data: { user: null }, error: null });
+
+      const req = new Request("http://localhost:3000/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan_id: "Pro" }),
+      });
+
+      const res = await stripeCheckoutPOST(req);
+      expect(res.status).toBe(401);
+    });
+
+    it("GET rejects unknown lookup keys instead of passing them to Stripe", async () => {
+      const req = new NextRequest("http://localhost:3000/api/stripe/checkout?lookup_key=price_attacker_supplied");
+      const res = await stripeCheckoutGET(req);
+
+      expect(res.status).toBe(400);
+      const json = await res.json();
+      expect(json.error).toContain("Unknown plan");
+    });
+
+    it("POST rejects unknown plan ids instead of passing them to Stripe", async () => {
+      const req = new Request("http://localhost:3000/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_id: "client_101", plan_id: "price_attacker_supplied" }),
+      });
+
+      const res = await stripeCheckoutPOST(req);
+      expect(res.status).toBe(400);
+      const json = await res.json();
+      expect(json.error).toContain("Unknown plan");
+    });
+  });
+
+  describe("checkout return_url validation", () => {
+    const origin = "https://studio.example.com";
+
+    it("falls back to the billing page for off-site and protocol-relative URLs", () => {
+      expect(getSafeReturnPath("https://evil.example.com/steal", origin)).toBe(
+        "https://studio.example.com/dashboard/billing"
+      );
+      expect(getSafeReturnPath("//evil.example.com", origin)).toBe(
+        "https://studio.example.com/dashboard/billing"
+      );
+      expect(getSafeReturnPath("/\\evil.example.com", origin)).toBe(
+        "https://studio.example.com/dashboard/billing"
+      );
+      expect(getSafeReturnPath("javascript:alert(1)", origin)).toBe(
+        "https://studio.example.com/dashboard/billing"
+      );
+    });
+
+    it("keeps same-origin relative paths", () => {
+      expect(getSafeReturnPath("/dashboard/billing?checkout=success", origin)).toBe(
+        "https://studio.example.com/dashboard/billing?checkout=success"
+      );
     });
   });
 
