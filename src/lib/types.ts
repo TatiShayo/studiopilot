@@ -142,9 +142,7 @@ export interface Waiver {
   accepted: boolean;
 }
 
-// ----------------------------------------------------
 // TIME TRACKING & INVOICING DOMAIN TYPES
-// ----------------------------------------------------
 
 export type RoundingPrecision =
   | "exact"
@@ -207,9 +205,7 @@ export interface Invoice {
   createdAt: string;
 }
 
-// ----------------------------------------------------
 // PROJECT MILESTONE & HEALTH DOMAIN TYPES
-// ----------------------------------------------------
 
 export type MilestoneState =
   | "brief"
@@ -258,9 +254,7 @@ export interface ProjectHealthMetrics {
   insights: string[];
 }
 
-// ----------------------------------------------------
 // CLIENT PORTAL TOKEN & PERMISSIONS
-// ----------------------------------------------------
 
 export type PortalPermissionScope =
   | "portal:read"
@@ -288,9 +282,7 @@ export interface PortalTokenVerificationResult {
   error?: string;
 }
 
-// ----------------------------------------------------
 // DELIVERABLE WORKFLOW & REVISION CYCLES
-// ----------------------------------------------------
 
 export type DeliverableStatus =
   | "draft"
@@ -337,9 +329,7 @@ export interface DeliverableAsset {
   updatedAt: string;
 }
 
-// ----------------------------------------------------
 // CONTRACT AGREEMENTS & DIGITAL SIGNING
-// ----------------------------------------------------
 
 export type ContractTemplateType =
   | "liability_waiver"

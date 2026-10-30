@@ -219,7 +219,6 @@ export function verifyContractSignature(
     return { isValid: false, error: "Missing signature hash or timestamp", verifiedAt };
   }
 
-  // Check if original contract body was provided and matches
   if (originalContractBody) {
     const currentBodyHash = computeSha256(originalContractBody.trim());
     if (currentBodyHash !== signedRecord.termsHash) {

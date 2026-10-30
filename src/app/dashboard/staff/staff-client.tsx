@@ -40,7 +40,6 @@ export default function StaffClient({
   classTypes,
   locations
 }: StaffClientProps) {
-  // State
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(staffList[0]?.id || null);
   const [isAddingStaff, setIsAddingStaff] = useState(false);
   const [isEditingStaff, setIsEditingStaff] = useState(false);
@@ -57,7 +56,7 @@ export default function StaffClient({
 
   // Filter schedules and instances taught by the selected instructor
   const staffSchedules = schedules.filter(s => s.instructor_id === selectedStaffId);
-  
+
   // Find all actual class instances taught by this staff member (non-cancelled)
   const staffInstances = instances.filter(inst => {
     if (inst.is_cancelled) return false;
@@ -71,7 +70,7 @@ export default function StaffClient({
     const classType = sched ? classTypes.find(ct => ct.id === sched.class_type_id) : null;
     return total + (classType?.duration_minutes || 60);
   }, 0);
-  
+
   const totalHoursTaught = (totalMinutesTaught / 60).toFixed(1);
 
   // Actions
@@ -125,7 +124,7 @@ export default function StaffClient({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-[calc(100vh-12rem)] min-h-[500px]">
-      
+
       {/* LEFT COLUMN: Roster Directory (5/12 width) */}
       <div className="lg:col-span-5 bg-surface border border-border-custom rounded-xl flex flex-col h-full overflow-hidden">
         <div className="p-4 border-b border-border-custom flex items-center justify-between">
@@ -173,7 +172,7 @@ export default function StaffClient({
 
       {/* RIGHT COLUMN: Instructor Profile & Hours Log (7/12 width) */}
       <div className="lg:col-span-7 bg-surface border border-border-custom rounded-xl flex flex-col h-full overflow-hidden">
-        
+
         {isAddingStaff || isEditingStaff ? (
           <form onSubmit={handleSaveStaff} className="p-6 space-y-6 overflow-y-auto flex-1">
             <div className="flex justify-between items-center border-b border-border-custom pb-4">
@@ -259,10 +258,10 @@ export default function StaffClient({
             </div>
           </form>
         ) : selectedStaff ? (
-          
+
           /* VIEW INSTRUCTOR PROFILE */
           <div className="flex flex-col h-full overflow-hidden">
-            
+
             {/* Header */}
             <div className="p-6 border-b border-border-custom flex justify-between items-center bg-surface/50">
               <div className="flex items-center gap-3">
@@ -306,7 +305,7 @@ export default function StaffClient({
 
             {/* Layout divided into Assigned Classes and shift history */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              
+
               {/* Contact Info */}
               <div className="bg-background/40 border border-border-custom p-4 rounded-xl space-y-2">
                 <h3 className="text-xs font-bold text-white uppercase tracking-wider">Instructor Contact</h3>

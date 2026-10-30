@@ -8,7 +8,6 @@ export default async function BillingPage() {
   const actor = await requireActor();
   const db = dbFor(actor);
 
-  // Load data for billing details
   const clients = await db.clients.list();
   const payments = await db.payments.list();
   const memberships = await db.memberships.list();

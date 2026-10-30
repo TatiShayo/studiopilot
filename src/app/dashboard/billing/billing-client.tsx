@@ -37,7 +37,6 @@ export default function BillingClient({
   // Stripe Mock checkout state
   const [selectedStripePlan, setSelectedStripePlan] = useState("Pro");
 
-  // 1. Calculate Revenue Breakdown by Method
   const methodTotals = payments.reduce((acc: Record<string, number>, p) => {
     acc[p.method] = (acc[p.method] || 0) + Number(p.amount);
     return acc;
@@ -45,11 +44,10 @@ export default function BillingClient({
 
   const totalRevenue = payments.reduce((sum, p) => sum + Number(p.amount), 0);
 
-  // 2. Identify Outstanding Balances
   // If a client has a membership tier (Starter, Pro, Studio, VIP) but NO payment in the last 30 days (since June 29, 2026)
   // Let's set 30 days ago limit date as May 30, 2026
   const limitDate = new Date("2026-05-30T00:00:00Z");
-  
+
   const outstandingClients = clients
     .filter(c => c.membership_tier !== "None" && c.is_active)
     .map(c => {
@@ -59,7 +57,7 @@ export default function BillingClient({
       const sortedPays = [...clientPays].sort(
         (a, b) => new Date(b.paid_at).getTime() - new Date(a.paid_at).getTime()
       );
-      
+
       const lastPayment = sortedPays[0];
       const hasPaidRecently = lastPayment && new Date(lastPayment.paid_at) >= limitDate;
 
@@ -117,7 +115,7 @@ export default function BillingClient({
 
   return (
     <div className="space-y-8">
-      
+
       {/* Stripe SaaS Plan Selector */}
       <div className="bg-surface border border-border-custom rounded-xl p-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-border-custom pb-4 mb-6">
@@ -173,10 +171,10 @@ export default function BillingClient({
 
       {/* Main Billing Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        
+
         {/* LEFT COLUMN: Record manual payment & Overdue (7/12 width) */}
         <div className="lg:col-span-7 space-y-8">
-          
+
           {/* Manual Payment Recorder */}
           <div className="bg-surface border border-border-custom rounded-xl p-6">
             <h2 className="text-base font-bold text-white mb-4 flex items-center gap-2">
@@ -275,7 +273,7 @@ export default function BillingClient({
                         Plan: <span className="text-teal-accent">{item.client.membership_tier}</span> • Last payment: {item.lastPaymentDate}
                       </p>
                     </div>
-                    
+
                     <div className="flex items-center gap-3">
                       <span className="text-red-400 font-bold bg-red-500/10 border border-red-500/20 px-2 py-0.5 rounded">
                         Overdue: ${item.amountDue}.00
@@ -300,7 +298,7 @@ export default function BillingClient({
 
         {/* RIGHT COLUMN: Revenue Charts & logs (5/12 width) */}
         <div className="lg:col-span-5 space-y-8">
-          
+
           {/* Revenue metrics and charts */}
           <div className="bg-surface border border-border-custom rounded-xl p-6 space-y-6">
             <div>
@@ -312,12 +310,12 @@ export default function BillingClient({
               {["card", "cash", "M-Pesa"].map((meth) => {
                 const total = methodTotals[meth] || 0;
                 const percentage = totalRevenue > 0 ? Math.round((total / totalRevenue) * 100) : 0;
-                
+
                 // Color codes
                 const barColor = 
                   meth === "card" ? "bg-teal-accent" :
                   meth === "cash" ? "bg-blue-500" : "bg-purple-550 bg-purple-550/80 text-purple-400 bg-purple-400";
-                
+
                 const label = 
                   meth === "card" ? "Card / Stripe" :
                   meth === "cash" ? "Cash payments" : "M-Pesa Mobile";
@@ -356,7 +354,7 @@ export default function BillingClient({
                         {pay.description} • <span className="capitalize">{pay.method}</span>
                       </p>
                     </div>
-                    
+
                     <div className="text-right">
                       <span className="font-bold text-teal-accent block">${Number(pay.amount).toFixed(0)}</span>
                       <span className="text-[9px] text-gray-550 block mt-0.5">{new Date(pay.paid_at).toLocaleDateString()}</span>

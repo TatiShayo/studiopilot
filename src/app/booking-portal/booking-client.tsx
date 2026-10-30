@@ -76,13 +76,12 @@ export default function BookingClient({
     const classType = sched ? classTypes.find(ct => ct.id === sched.class_type_id) : null;
     const instructor = sched ? staff.find(s => s.id === sched.instructor_id) : null;
     const location = sched ? locations.find(l => l.id === sched.location_id) : null;
-    
+
     // Bookings list for this session
     const sessionBookings = bookings.filter(b => b.class_instance_id === inst.id);
     const activeBookingsCount = sessionBookings.filter(b => b.status === "booked").length;
     const waitlistBookings = sessionBookings.filter(b => b.status === "waitlist");
 
-    // Check if the current acting client has a booking
     const myBooking = sessionBookings.find(
       b => b.client_id === actingClientId && b.status !== "cancelled"
     );
@@ -112,7 +111,6 @@ export default function BookingClient({
     };
   }).sort((a, b) => a.id.localeCompare(b.id));
 
-  // Handle booking action
   const handleBookClass = async (instanceId: string) => {
     if (!actingClientId) {
       alert("Please select a client from the dropdown first to act as a user.");
@@ -137,7 +135,6 @@ export default function BookingClient({
     }
   };
 
-  // Handle cancel booking action
   const handleCancelBooking = async (bookingId: string) => {
     if (!confirm("Are you sure you want to cancel this booking?")) return;
 
@@ -154,7 +151,7 @@ export default function BookingClient({
 
   return (
     <div className="bg-[#09100f] text-gray-200 min-h-screen font-sans">
-      
+
       {/* Header */}
       <header className="border-b border-[#1a2e2b] bg-[#111a19]/90 backdrop-blur sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -184,7 +181,7 @@ export default function BookingClient({
               <strong className="text-white">DEMO MODE:</strong> Select which client you want to act as to test waitlists & booking logic.
             </p>
           </div>
-          
+
           <div className="flex items-center gap-2">
             <span className="text-xs text-gray-450 whitespace-nowrap">Acting as:</span>
             <select
@@ -203,7 +200,7 @@ export default function BookingClient({
       </div>
 
       <main className="max-w-4xl mx-auto px-6 py-10 space-y-8">
-        
+
         {/* Calendar Strip */}
         <div className="bg-[#111a19] border border-[#1a2e2b] rounded-xl p-4 overflow-x-auto">
           <div className="flex gap-2 min-w-max pb-2">
@@ -248,7 +245,7 @@ export default function BookingClient({
               {dayClasses.map((cls) => {
                 const spotsLeft = cls.capacity - cls.booked;
                 const isFull = spotsLeft <= 0;
-                
+
                 return (
                   <div
                     key={cls.id}
@@ -276,7 +273,7 @@ export default function BookingClient({
                           </p>
                         </div>
                       </div>
-                      
+
                       <p className="text-xs text-gray-450 leading-relaxed max-w-2xl pl-5">
                         {cls.description}
                       </p>
@@ -305,7 +302,7 @@ export default function BookingClient({
 
                     {/* Booking actions */}
                     <div className="shrink-0 flex flex-col items-stretch md:items-end justify-center gap-3 pl-5 md:pl-0 border-t border-[#1a2e2b] md:border-t-0 pt-4 md:pt-0">
-                      
+
                       <div className="text-right">
                         <span className="text-sm font-black text-white block">${Number(cls.price).toFixed(2)}</span>
                         <span className="text-[10px] text-gray-500 block mt-0.5">Drop-in rate</span>
@@ -324,7 +321,7 @@ export default function BookingClient({
                               <span>On Waitlist (#{cls.waitlistPosition})</span>
                             </div>
                           )}
-                          
+
                           <button
                             onClick={() => handleCancelBooking(cls.myBooking!.id)}
                             disabled={loadingInstanceId !== null}

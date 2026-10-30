@@ -8,7 +8,6 @@ export default async function ClientsPage() {
   const actor = await requireActor();
   const db = dbFor(actor);
 
-  // Load all required data on the server
   const clients = await db.clients.list();
   const payments = await db.payments.list();
   const memberships = await db.memberships.list();

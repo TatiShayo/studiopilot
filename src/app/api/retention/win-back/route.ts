@@ -30,7 +30,6 @@ export async function POST(request: Request) {
     text: message,
   });
 
-  // Create activity log entry
   await supabase.from("client_notes").insert({
     client_id: contactId,
     content: `Win-back email sent: "${message}"`,

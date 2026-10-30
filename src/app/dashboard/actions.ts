@@ -4,7 +4,6 @@ import { dbFor, Client, Payment, Membership, ClassType, ClassSchedule, Booking, 
 import { requireActor } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 
-// 1. Client Actions
 export async function saveClientAction(clientData: Omit<Client, "id"> & { id?: string }) {
   try {
     const actor = await requireActor();
@@ -18,7 +17,6 @@ export async function saveClientAction(clientData: Omit<Client, "id"> & { id?: s
   }
 }
 
-// 2. Billing & Payment Actions
 export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "paid_at"> & { id?: string, paid_at?: string }) {
   try {
     const actor = await requireActor();
@@ -28,7 +26,7 @@ export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "pai
       ...paymentData,
       paid_at
     } as Payment);
-    
+
     // If the payment is for a membership renewal, let's also update the client's membership tier
     if (paymentData.description?.includes("Membership") && paymentData.amount > 0) {
       const client = await db.clients.get(paymentData.client_id);
@@ -36,7 +34,7 @@ export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "pai
         let tier = "Starter";
         if (paymentData.amount >= 99) tier = "Studio";
         else if (paymentData.amount >= 59) tier = "Pro";
-        
+
         await db.clients.save({
           ...client,
           membership_tier: tier,
@@ -44,7 +42,7 @@ export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "pai
         });
       }
     }
-    
+
     revalidatePath("/dashboard/billing");
     revalidatePath("/dashboard/clients");
     revalidatePath("/dashboard");
@@ -54,14 +52,12 @@ export async function recordPaymentAction(paymentData: Omit<Payment, "id" | "pai
   }
 }
 
-// 3. Membership Assignment Action
 export async function assignMembershipAction(membershipData: Omit<Membership, "id"> & { id?: string }) {
   try {
     const actor = await requireActor();
     const db = dbFor(actor);
     const saved = await db.memberships.save(membershipData as Membership);
-    
-    // Update the client's membership tier to match the plan name
+
     const client = await db.clients.get(membershipData.client_id);
     if (client) {
       await db.clients.save({
@@ -79,7 +75,6 @@ export async function assignMembershipAction(membershipData: Omit<Membership, "i
   }
 }
 
-// 4. Class Type Actions
 export async function saveClassTypeAction(classTypeData: Omit<ClassType, "id"> & { id?: string }) {
   try {
     const actor = await requireActor();
@@ -92,7 +87,6 @@ export async function saveClassTypeAction(classTypeData: Omit<ClassType, "id"> &
   }
 }
 
-// 5. Class Schedule Actions
 export async function saveClassScheduleAction(scheduleData: Omit<ClassSchedule, "id"> & { id?: string }) {
   try {
     const actor = await requireActor();
@@ -104,7 +98,7 @@ export async function saveClassScheduleAction(scheduleData: Omit<ClassSchedule, 
         const [h, m] = t.split(':').map(Number);
         return h * 60 + m;
       };
-      
+
       const newStart = timeToMinutes(scheduleData.start_time);
       const newEnd = timeToMinutes(scheduleData.end_time);
 
@@ -132,12 +126,10 @@ export async function saveClassScheduleAction(scheduleData: Omit<ClassSchedule, 
   }
 }
 
-// 6. Booking Actions (with double-booking check & capacity limit)
 export async function bookClassAction(bookingData: { client_id: string; class_instance_id: string }) {
   try {
     const actor = await requireActor();
     const db = dbFor(actor);
-    // 1. Get the class instance and schedule
     const instance = await db.classInstances.get(bookingData.class_instance_id);
     if (!instance) throw new Error("Class instance not found");
 
@@ -147,7 +139,6 @@ export async function bookClassAction(bookingData: { client_id: string; class_in
     const classType = await db.classTypes.get(schedule.class_type_id);
     if (!classType) throw new Error("Class type not found");
 
-    // 2. Check for double booking (is this client already booked in this instance?)
     const bookings = await db.bookings.list();
     const isDoubleBooked = bookings.some(
       b => b.client_id === bookingData.client_id && 
@@ -156,7 +147,6 @@ export async function bookClassAction(bookingData: { client_id: string; class_in
     );
     if (isDoubleBooked) throw new Error("Client is already booked for this class");
 
-    // 3. Check capacity
     const activeBookings = bookings.filter(
       b => b.class_instance_id === bookingData.class_instance_id && b.status === "booked"
     );
@@ -166,7 +156,6 @@ export async function bookClassAction(bookingData: { client_id: string; class_in
       status = "waitlist";
     }
 
-    // 4. Save booking
     const saved = await db.bookings.save({
       client_id: bookingData.client_id,
       class_instance_id: bookingData.class_instance_id,
@@ -185,7 +174,6 @@ export async function bookClassAction(bookingData: { client_id: string; class_in
   }
 }
 
-// 7. Cancel Booking Action (triggers waitlist promotion)
 export async function cancelBookingAction(bookingId: string) {
   try {
     const actor = await requireActor();
@@ -193,7 +181,6 @@ export async function cancelBookingAction(bookingId: string) {
     const booking = await db.bookings.get(bookingId);
     if (!booking) throw new Error("Booking not found");
 
-    // Update status to cancelled
     booking.status = "cancelled";
     await db.bookings.save(booking);
 
@@ -222,7 +209,6 @@ export async function cancelBookingAction(bookingId: string) {
   }
 }
 
-// 8. Check-In Action
 export async function checkInBookingAction(bookingId: string, checkedIn: boolean) {
   try {
     const actor = await requireActor();
@@ -241,7 +227,6 @@ export async function checkInBookingAction(bookingId: string, checkedIn: boolean
   }
 }
 
-// 9. Staff Actions
 export async function saveStaffAction(staffData: Omit<Staff, "id"> & { id?: string }) {
   try {
     const actor = await requireActor();

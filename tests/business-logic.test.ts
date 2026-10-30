@@ -61,7 +61,7 @@ function calculateHoursTaught(
     const classType = sched ? classTypes.find(ct => ct.id === sched.class_type_id) : null;
     return total + (classType?.duration_minutes || 60);
   }, 0);
-  
+
   return (totalMinutesTaught / 60).toFixed(1);
 }
 
@@ -106,7 +106,6 @@ describe('StudioPilot Critical Business Logic', () => {
     });
 
     it('should successfully book a class and block double booking', async () => {
-      // 1. Setup mock data
       const client = await db.clients.save({
         first_name: 'John',
         last_name: 'Doe',
@@ -144,7 +143,6 @@ describe('StudioPilot Critical Business Logic', () => {
         is_cancelled: false
       });
 
-      // 2. Book client first time
       const res1 = await bookClassAction({
         client_id: client.id,
         class_instance_id: instance.id
@@ -158,7 +156,6 @@ describe('StudioPilot Critical Business Logic', () => {
       assert.strictEqual(allBookings[0].client_id, client.id);
       assert.strictEqual(allBookings[0].status, 'booked');
 
-      // 3. Try to book again (double booking check)
       const res2 = await bookClassAction({
         client_id: client.id,
         class_instance_id: instance.id
@@ -170,7 +167,6 @@ describe('StudioPilot Critical Business Logic', () => {
     it('should enforce capacity limits by placing overflow bookings on waitlist', async () => {
       clearDB();
 
-      // 1. Setup Class Type with capacity 2
       const classType = await db.classTypes.save({
         name: 'HIIT Extreme',
         duration_minutes: 45,
@@ -194,22 +190,18 @@ describe('StudioPilot Critical Business Logic', () => {
         is_cancelled: false
       });
 
-      // 2. Create 3 clients
       const c1 = await db.clients.save({ first_name: 'Alice', last_name: 'Smith', email: 'alice@example.com', membership_tier: 'Pro', join_date: '2026-06-30', is_active: true });
       const c2 = await db.clients.save({ first_name: 'Bob', last_name: 'Jones', email: 'bob@example.com', membership_tier: 'Pro', join_date: '2026-06-30', is_active: true });
       const c3 = await db.clients.save({ first_name: 'Charlie', last_name: 'Brown', email: 'charlie@example.com', membership_tier: 'Pro', join_date: '2026-06-30', is_active: true });
 
-      // 3. Book client 1 (Capacity 1/2)
       const r1 = await bookClassAction({ client_id: c1.id, class_instance_id: instance.id });
       assert.strictEqual(r1.success, true);
       assert.strictEqual(r1.status, 'booked');
 
-      // 4. Book client 2 (Capacity 2/2)
       const r2 = await bookClassAction({ client_id: c2.id, class_instance_id: instance.id });
       assert.strictEqual(r2.success, true);
       assert.strictEqual(r2.status, 'booked');
 
-      // 5. Book client 3 (Capacity 3/2 -> Waitlist)
       const r3 = await bookClassAction({ client_id: c3.id, class_instance_id: instance.id });
       assert.strictEqual(r3.success, true);
       assert.strictEqual(r3.status, 'waitlist');
@@ -223,7 +215,6 @@ describe('StudioPilot Critical Business Logic', () => {
     it('should promote the first person on waitlist when a booking is cancelled', async () => {
       clearDB();
 
-      // 1. Setup class with capacity 1
       const classType = await db.classTypes.save({
         name: 'Pilates Reformer',
         duration_minutes: 50,
@@ -247,20 +238,16 @@ describe('StudioPilot Critical Business Logic', () => {
         is_cancelled: false
       });
 
-      // 2. Create 3 clients
       const c1 = await db.clients.save({ first_name: 'Client1', last_name: 'Test', email: 'c1@test.com', membership_tier: 'Starter', join_date: '2026-06-30', is_active: true });
       const c2 = await db.clients.save({ first_name: 'Client2', last_name: 'Test', email: 'c2@test.com', membership_tier: 'Starter', join_date: '2026-06-30', is_active: true });
       const c3 = await db.clients.save({ first_name: 'Client3', last_name: 'Test', email: 'c3@test.com', membership_tier: 'Starter', join_date: '2026-06-30', is_active: true });
 
-      // 3. Book client 1 (gets 'booked')
       const r1 = await bookClassAction({ client_id: c1.id, class_instance_id: instance.id });
       assert.strictEqual(r1.status, 'booked');
 
-      // 4. Book client 2 (gets 'waitlist')
       const r2 = await bookClassAction({ client_id: c2.id, class_instance_id: instance.id });
       assert.strictEqual(r2.status, 'waitlist');
 
-      // 5. Book client 3 (gets 'waitlist')
       const r3 = await bookClassAction({ client_id: c3.id, class_instance_id: instance.id });
       assert.strictEqual(r3.status, 'waitlist');
 
@@ -274,7 +261,6 @@ describe('StudioPilot Critical Business Logic', () => {
       assert.strictEqual(b2.status, 'waitlist');
       assert.strictEqual(b3.status, 'waitlist');
 
-      // 6. Cancel Client 1's booking
       const cancelRes = await cancelBookingAction(b1.id);
       assert.strictEqual(cancelRes.success, true);
       // It should promote Client 2 (first on waitlist)
@@ -295,15 +281,12 @@ describe('StudioPilot Critical Business Logic', () => {
     it('should correctly calculate taught class hours (filtering cancelled ones)', () => {
       const instructorId = 'instructor-elena';
 
-      // 1. Set up Class Types
       const ctYoga: ClassType = { id: 'ct-yoga', name: 'Yoga', duration_minutes: 60, capacity: 10, price: 15, color: 'blue' };
       const ctPilates: ClassType = { id: 'ct-pilates', name: 'Pilates', duration_minutes: 45, capacity: 10, price: 15, color: 'red' };
 
-      // 2. Set up Class Schedules taught by Elena
       const schedYoga: ClassSchedule = { id: 's-yoga', class_type_id: ctYoga.id, instructor_id: instructorId, start_time: '09:00', end_time: '10:00', location_id: 'loc-1', is_recurring: true, day_of_week: 1 };
       const schedPilates: ClassSchedule = { id: 's-pilates', class_type_id: ctPilates.id, instructor_id: instructorId, start_time: '11:00', end_time: '11:45', location_id: 'loc-1', is_recurring: true, day_of_week: 2 };
 
-      // 3. Set up Class Instances
       const instances: ClassInstance[] = [
         { id: 'inst-1', class_schedule_id: schedYoga.id, date: '2026-06-29', is_cancelled: false }, // Elena taught (60m)
         { id: 'inst-2', class_schedule_id: schedYoga.id, date: '2026-07-06', is_cancelled: false }, // Elena taught (60m)
@@ -315,9 +298,8 @@ describe('StudioPilot Critical Business Logic', () => {
       const schedules = [schedYoga, schedPilates];
       const classTypes = [ctYoga, ctPilates];
 
-      // 4. Calculate total hours Elena taught
       const elenaHours = calculateHoursTaught(instances, schedules, classTypes, instructorId);
-      
+
       // Expected non-cancelled Elena instances: inst-1 (60), inst-2 (60), inst-3 (45) = 165 minutes.
       // 165 / 60 = 2.75 hours, which formatted with toFixed(1) is "2.8".
       assert.strictEqual(elenaHours, '2.8');
@@ -380,7 +362,6 @@ describe('StudioPilot Critical Business Logic', () => {
       const classType = await db.classTypes.save({ name: 'Spinning', duration_minutes: 50, capacity: 10, price: 20, color: 'rose' });
       const location = await db.locations.save({ name: 'Main Room', timezone: 'UTC' });
 
-      // 1. Save initial schedule: Monday, 09:00 - 10:00
       const s1 = await saveClassScheduleAction({
         class_type_id: classType.id,
         instructor_id: instructorId,
@@ -392,7 +373,6 @@ describe('StudioPilot Critical Business Logic', () => {
       });
       assert.strictEqual(s1.success, true);
 
-      // 2. Try to schedule overlapping slot: Monday, 09:30 - 10:30 (should overlap & fail)
       const s2 = await saveClassScheduleAction({
         class_type_id: classType.id,
         instructor_id: instructorId,
@@ -405,7 +385,6 @@ describe('StudioPilot Critical Business Logic', () => {
       assert.strictEqual(s2.success, false);
       assert.match(s2.error || '', /overlapping class schedule/i);
 
-      // 3. Try to schedule back-to-back: Monday, 10:00 - 11:00 (no overlap, should succeed)
       const s3 = await saveClassScheduleAction({
         class_type_id: classType.id,
         instructor_id: instructorId,
@@ -417,7 +396,6 @@ describe('StudioPilot Critical Business Logic', () => {
       });
       assert.strictEqual(s3.success, true);
 
-      // 4. Try to schedule same time, but different day: Tuesday, 09:30 - 10:30 (no overlap, should succeed)
       const s4 = await saveClassScheduleAction({
         class_type_id: classType.id,
         instructor_id: instructorId,
@@ -429,7 +407,6 @@ describe('StudioPilot Critical Business Logic', () => {
       });
       assert.strictEqual(s4.success, true);
 
-      // 5. Try to schedule same time, same day, but different instructor: Monday, 09:30 - 10:30 (no overlap, should succeed)
       const s5 = await saveClassScheduleAction({
         class_type_id: classType.id,
         instructor_id: 'inst-different',

@@ -20,7 +20,6 @@ function makeCountQuery(count: number) {
   const chain: Record<string, Mock> = {
     select: vi.fn((_cols: string, opts?: { count: string; head: boolean }) => {
       if (opts?.count) {
-        // Return a new chain that resolves with count
         const inner: Record<string, Mock> = {
           eq: vi.fn().mockReturnThis(),
           in: vi.fn().mockResolvedValue({ count, data: [], error: null }),

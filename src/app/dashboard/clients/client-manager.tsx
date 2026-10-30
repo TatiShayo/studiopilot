@@ -57,7 +57,7 @@ export default function ClientManager({
   const [selectedClientId, setSelectedClientId] = useState<string | null>(clients[0]?.id || null);
   const [isAddingClient, setIsAddingClient] = useState(false);
   const [isEditingClient, setIsEditingClient] = useState(false);
-  
+
   // Tab control in detailed view
   const [activeTab, setActiveTab] = useState<"overview" | "classes" | "payments" | "membership">("overview");
 
@@ -97,7 +97,7 @@ export default function ClientManager({
     const matchesSearch = fullName.includes(searchQuery.toLowerCase()) || 
                           email.includes(searchQuery.toLowerCase()) ||
                           phone.includes(searchQuery.toLowerCase());
-    
+
     if (filterStatus === "all") return matchesSearch;
     if (filterStatus === "active") return matchesSearch && c.is_active;
     if (filterStatus === "inactive") return matchesSearch && !c.is_active;
@@ -117,7 +117,7 @@ export default function ClientManager({
   const lastCheckin = checkins.length > 0 
     ? checkins.sort((a, b) => new Date(b.checked_in_at!).getTime() - new Date(a.checked_in_at!).getTime())[0]
     : null;
-  
+
   const lastVisitDate = lastCheckin 
     ? new Date(lastCheckin.checked_in_at!).toLocaleDateString()
     : "No visits yet";
@@ -141,11 +141,10 @@ export default function ClientManager({
 
   const handleOpenEditForm = () => {
     if (!selectedClient) return;
-    
-    // Parse emergency contacts and notes from existing fields
+
     let emergency_name = "";
     let emergency_phone = "";
-    
+
     if (selectedClient.notes?.includes("EMERGENCY:")) {
       const matchName = selectedClient.notes.match(/EMERGENCY:\s*([^,\n]+)/);
       const matchPhone = selectedClient.notes.match(/EMERGENCY_PHONE:\s*([^,\n]+)/);
@@ -170,7 +169,7 @@ export default function ClientManager({
 
   const handleSaveClient = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Package emergency contacts back into notes text field if provided
     let notesCombined = clientForm.notes;
     if (clientForm.emergency_name) {
@@ -248,10 +247,10 @@ export default function ClientManager({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-[calc(100vh-12rem)] min-h-[500px]">
-      
+
       {/* LEFT COLUMN: Search & Scrollable Client List (5/12 width) */}
       <div className="lg:col-span-5 bg-surface border border-border-custom rounded-xl flex flex-col h-full overflow-hidden">
-        
+
         {/* Search & Actions */}
         <div className="p-4 border-b border-border-custom space-y-3">
           <div className="flex justify-between items-center">
@@ -304,7 +303,7 @@ export default function ClientManager({
             filteredClients.map((client) => {
               const isSelected = client.id === selectedClientId;
               const hasMembership = client.membership_tier !== "None";
-              
+
               // Style variables for tier tag
               const tierColor = 
                 client.membership_tier === "VIP" ? "bg-purple-550/10 text-purple-400 border border-purple-550/20" :
@@ -332,7 +331,7 @@ export default function ClientManager({
                     <p className="text-xs text-gray-450 truncate">{client.email}</p>
                     <p className="text-[10px] text-gray-500 truncate">{client.phone || "No phone number"}</p>
                   </div>
-                  
+
                   {/* Status Badges */}
                   <div className="flex flex-col items-end gap-1.5 shrink-0">
                     <span className={`text-[9px] px-1.5 py-0.5 rounded-full font-black uppercase tracking-wider ${tierColor}`}>
@@ -351,7 +350,7 @@ export default function ClientManager({
 
       {/* RIGHT COLUMN: Details / Forms (7/12 width) */}
       <div className="lg:col-span-7 bg-surface border border-border-custom rounded-xl flex flex-col h-full overflow-hidden">
-        
+
         {/* ADD CLIENT FORM OR EDIT CLIENT FORM */}
         {isAddingClient || isEditingClient ? (
           <form onSubmit={handleSaveClient} className="p-6 space-y-6 overflow-y-auto flex-1">
@@ -498,10 +497,10 @@ export default function ClientManager({
             </div>
           </form>
         ) : selectedClient ? (
-          
+
           /* DETAILED PROFILE PANEL */
           <div className="flex flex-col h-full overflow-hidden">
-            
+
             {/* Header info */}
             <div className="p-6 border-b border-border-custom flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface/50">
               <div className="flex items-center gap-4">
@@ -570,7 +569,7 @@ export default function ClientManager({
 
             {/* Tab Contents */}
             <div className="flex-1 overflow-y-auto p-6">
-              
+
               {/* TAB 1: OVERVIEW & NOTES */}
               {activeTab === "overview" && (
                 <div className="space-y-6">
@@ -770,7 +769,7 @@ export default function ClientManager({
                   {/* Assign Plan Form */}
                   <form onSubmit={handleAssignMembership} className="p-5 border border-[#1a2e2b] bg-background/40 rounded-xl space-y-4">
                     <h3 className="text-xs font-bold text-white uppercase tracking-wider">Assign or Modify Plan</h3>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Plan Level</label>

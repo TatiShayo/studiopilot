@@ -177,9 +177,7 @@ export function writeMockDB(data: MockDBStore) {
   }
 }
 
-// ---------------------------------------------------------------------------
 // Tenant scoping
-//
 // SECURITY: every entity row carries user_id (the studio owner's auth uid).
 // All data access goes through dbFor(actor): every Supabase read filters by
 // user_id and every write stamps it, and the mock backend enforces the same
@@ -188,7 +186,6 @@ export function writeMockDB(data: MockDBStore) {
 // The service-role client is now reachable only through the explicitly-named
 // `systemDb` escape hatch, which exists for the signature-authenticated
 // Stripe webhook (no user session in that context).
-// ---------------------------------------------------------------------------
 
 export interface DbActor {
   userId: string;
@@ -628,14 +625,11 @@ function buildDb(actor: DbActor | undefined) {
   };
 }
 
-// ---------------------------------------------------------------------------
 // Stripe webhook idempotency ledger
-//
 // Stripe delivers at-least-once (automatic retries) and a captured signed
 // payload can be replayed; without a ledger, a replayed
 // checkout.session.completed records the payment and membership twice.
 // Mirrors postpilot's stripe_events pattern.
-// ---------------------------------------------------------------------------
 
 const processedStripeEvents = new Set<string>();
 
@@ -682,7 +676,6 @@ export async function syncClassInstances(
     const dayTemplates = schedules.filter(s => s.day_of_week === dayOfWeek);
 
     for (const template of dayTemplates) {
-      // Check if instance already exists
       const exists = instances.some(
         inst => inst.class_schedule_id === template.id && inst.date === dateStr
       );

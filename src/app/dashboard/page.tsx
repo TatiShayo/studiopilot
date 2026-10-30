@@ -32,7 +32,6 @@ export default async function DashboardPage() {
   // Sync classes for the current period (June 29 to July 12, 2026) to make sure instances exist
   await syncClassInstances(actor, "2026-06-29", "2026-07-12");
 
-  // Load all raw data
   const clients = await db.clients.list();
   const payments = await db.payments.list();
   const bookings = await db.bookings.list();
@@ -41,9 +40,8 @@ export default async function DashboardPage() {
   const classTypes = await db.classTypes.list();
   const staff = await db.staff.list();
 
-  // 1. Calculate Revenue Metrics
   const totalRevenue = payments.reduce((acc, pay) => acc + Number(pay.amount), 0);
-  
+
   // Weekly revenue (June 28 to July 4, 2026)
   const startOfWeek = new Date("2026-06-28T00:00:00Z");
   const endOfWeek = new Date("2026-07-04T23:59:59Z");
@@ -54,7 +52,6 @@ export default async function DashboardPage() {
     })
     .reduce((acc, pay) => acc + Number(pay.amount), 0);
 
-  // 2. Client Metrics
   const activeClientsCount = clients.filter(c => c.is_active).length;
   const totalClientsCount = clients.length;
   const membershipTiers = clients.reduce((acc: Record<string, number>, c) => {
@@ -62,10 +59,9 @@ export default async function DashboardPage() {
     return acc;
   }, {});
 
-  // 3. Today's Classes (June 29, 2026)
   const todayDateStr = "2026-06-29";
   const todayInstances = instances.filter(inst => inst.date === todayDateStr && !inst.is_cancelled);
-  
+
   const todayClasses = todayInstances.map(inst => {
     const sched = schedules.find(s => s.id === inst.class_schedule_id);
     const classType = sched ? classTypes.find(ct => ct.id === sched.class_type_id) : null;
@@ -84,7 +80,6 @@ export default async function DashboardPage() {
     };
   }).sort((a, b) => a.time.localeCompare(b.time));
 
-  // 4. Monthly Revenue Chart (mock breakdown by week for June 2026)
   const weeklyData = [
     { label: "Week 1", amount: 286 },
     { label: "Week 2", amount: 198 },
@@ -151,7 +146,7 @@ export default async function DashboardPage() {
 
       {/* Main Dashboard Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Today's Schedule (2/3 width on large screens) */}
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-surface border border-border-custom rounded-xl p-6">
@@ -219,7 +214,7 @@ export default async function DashboardPage() {
           {/* Revenue Chart Section */}
           <div className="bg-surface border border-border-custom rounded-xl p-6">
             <h2 className="text-base font-bold text-white mb-6">June Revenue Summary</h2>
-            
+
             {/* Visual Bar Chart */}
             <div className="h-48 flex items-end gap-6 pt-6 px-4">
               {weeklyData.map((item, idx) => {
@@ -243,7 +238,7 @@ export default async function DashboardPage() {
 
         {/* Right Sidebar panels: Quick Actions & Membership Breakdown */}
         <div className="space-y-8">
-          
+
           {/* Quick Actions */}
           <div className="bg-surface border border-border-custom rounded-xl p-6 space-y-4">
             <h2 className="text-base font-bold text-white">Quick Actions</h2>
@@ -279,14 +274,14 @@ export default async function DashboardPage() {
               {Object.entries(membershipTiers).map(([tier, count]) => {
                 const countNum = count as number;
                 const percentage = Math.round((countNum / totalClientsCount) * 100);
-                
+
                 // Color codes for tiers
                 const tierColor = 
                   tier === "VIP" ? "bg-purple-500" :
                   tier === "Studio" ? "bg-teal-accent" :
                   tier === "Pro" ? "bg-blue-500" :
                   tier === "Starter" ? "bg-emerald-555 text-emerald-400" : "bg-gray-600";
-                
+
                 const textColor = 
                   tier === "VIP" ? "text-purple-400" :
                   tier === "Studio" ? "text-teal-accent" :

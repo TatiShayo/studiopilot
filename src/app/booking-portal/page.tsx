@@ -12,7 +12,6 @@ export default async function BookingPortalPage() {
   // Sync recurring schedule slots for the current 2-week calendar view
   await syncClassInstances(actor, "2026-06-29", "2026-07-12");
 
-  // Load all required scheduling data
   const clients = await db.clients.list();
   const locations = await db.locations.list();
   const classTypes = await db.classTypes.list();

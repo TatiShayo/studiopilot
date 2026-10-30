@@ -142,7 +142,6 @@ describe("Stripe Checkout, Webhook Processing & API Security", () => {
 
   describe("Stripe Webhook Processing", () => {
     it("processes checkout.session.completed and records payment & active membership", async () => {
-      // Create a test client first
       const client = await db.clients.save({
         first_name: "Test",
         last_name: "Subscriber",

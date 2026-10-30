@@ -8,7 +8,6 @@ export default async function StaffPage() {
   const actor = await requireActor();
   const db = dbFor(actor);
 
-  // Load staff records and schedules on the server
   const staffList = await db.staff.list();
   const schedules = await db.classSchedule.list();
   const instances = await db.classInstances.list();
